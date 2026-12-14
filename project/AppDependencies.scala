@@ -6,23 +6,23 @@ object AppDependencies {
   private val bootstrapVersion = "10.9.0"
 
   val compile: Seq[ModuleID] = Seq(
-    "uk.gov.hmrc"             %% "bootstrap-backend-play-30"  % bootstrapVersion,
-    "org.apache.xmlgraphics"  %  "fop"                        % "2.12",
-    "net.sf.barcode4j"        %  "barcode4j"                  % "2.1",
-    "net.sf.barcode4j"        %  "barcode4j-fop-ext"          % "2.1",
-    "javax.xml.bind"          %  "jaxb-api"                   % "2.3.1",
-    "org.typelevel"           %% "cats-core"                  % "2.13.0"
+    "uk.gov.hmrc"           %% "bootstrap-backend-play-30" % bootstrapVersion,
+    "org.apache.xmlgraphics" % "fop"                       % "2.12",
+    "net.sf.barcode4j"       % "barcode4j"                 % "2.1",
+    "net.sf.barcode4j"       % "barcode4j-fop-ext"         % "2.1",
+    "javax.xml.bind"         % "jaxb-api"                  % "2.3.1",
+    "org.typelevel"         %% "cats-core"                 % "2.13.0"
   )
 
   val test: Seq[ModuleID] = Seq(
-    "org.scalatest"           %% "scalatest"                % "3.2.20",
-    "org.scalatestplus.play"  %% "scalatestplus-play"       % "7.0.2",
-    "org.mockito"             %  "mockito-core"             % "5.24.0",
-    "org.scalatestplus"       %% "mockito-5-12"             % "3.2.19.0",
-    "org.scalatestplus"       %% "scalacheck-1-18"          % "3.2.19.0",
-    "org.apache.pdfbox"       %  "pdfbox"                   % "3.0.8",
-    "org.jsoup"               %  "jsoup"                    % "1.24.1",
-    "uk.gov.hmrc"             %% "bootstrap-test-play-30"   % bootstrapVersion
+    "org.scalatest"          %% "scalatest"              % "3.2.20",
+    "org.scalatestplus.play" %% "scalatestplus-play"     % "7.0.2",
+    "org.mockito"             % "mockito-core"           % "5.24.0",
+    "org.scalatestplus"      %% "mockito-5-12"           % "3.2.19.0",
+    "org.scalatestplus"      %% "scalacheck-1-18"        % "3.2.19.0",
+    "org.apache.pdfbox"       % "pdfbox"                 % "3.0.8",
+    "org.jsoup"               % "jsoup"                  % "1.24.1",
+    "uk.gov.hmrc"            %% "bootstrap-test-play-30" % bootstrapVersion
   ).map(_ % "test")
 
   val overrides: Seq[ModuleID] = Seq(
