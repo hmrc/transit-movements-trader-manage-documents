@@ -24,10 +24,11 @@ import views.xml.tad.TransitAccompanyingDocument
 import javax.inject.Inject
 
 class TADPdfGenerator @Inject() (
-  fopService: FopService,
-  document: TransitAccompanyingDocument
+    fopService: FopService,
+    document: TransitAccompanyingDocument
 ) {
 
   def generate(ie015: IE015, ie029: CC029CType): Array[Byte] =
     fopService.processTwirlXml(document.render(TadPdfViewModel(ie015, ie029)))
+
 }

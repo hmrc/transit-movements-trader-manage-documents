@@ -27,8 +27,8 @@ import scala.xml.Node
 // rather than using scalaxb and storing the entire message in memory
 
 case class IE015(
-  TransitOperation: TransitOperation,
-  Consignment: Consignment
+    TransitOperation: TransitOperation,
+    Consignment: Consignment
 )
 
 object IE015 {
@@ -47,6 +47,7 @@ object IE015 {
       val limitDate = Try(LocalDate.parse((node \ "limitDate").text)).toOption
       new TransitOperation(limitDate)
     }
+
   }
 
   case class Consignment(HouseConsignment: Seq[HouseConsignment])
@@ -57,6 +58,7 @@ object IE015 {
       val houseConsignments = (node \ "HouseConsignment").map(HouseConsignment.reads)
       new Consignment(houseConsignments)
     }
+
   }
 
   case class HouseConsignment(ConsignmentItem: Seq[ConsignmentItem])
@@ -67,11 +69,12 @@ object IE015 {
       val consignmentItems = (node \ "ConsignmentItem").map(ConsignmentItem.reads)
       new HouseConsignment(consignmentItems)
     }
+
   }
 
   case class ConsignmentItem(
-    declarationGoodsItemNumber: BigInt,
-    Commodity: Commodity
+      declarationGoodsItemNumber: BigInt,
+      Commodity: Commodity
   )
 
   object ConsignmentItem {
@@ -81,6 +84,7 @@ object IE015 {
       val commodity                  = Commodity.reads((node \ "Commodity").head)
       new ConsignmentItem(declarationGoodsItemNumber, commodity)
     }
+
   }
 
   case class Commodity(GoodsMeasure: Option[GoodsMeasure])
@@ -91,6 +95,7 @@ object IE015 {
       val goodsMeasure = Try(GoodsMeasure.reads((node \ "GoodsMeasure").head)).toOption
       new Commodity(goodsMeasure)
     }
+
   }
 
   case class GoodsMeasure(supplementaryUnits: Option[BigDecimal])
@@ -101,5 +106,7 @@ object IE015 {
       val supplementaryUnits = Try(BigDecimal((node \ "supplementaryUnits").text)).toOption
       new GoodsMeasure(supplementaryUnits)
     }
+
   }
+
 }

@@ -20,23 +20,23 @@ import generated.*
 import viewmodels.*
 
 case class ConsignmentItemViewModel(
-  declarationGoodsItemNumber: String,
-  goodsItemNumber: String,
-  packaging: String,
-  consignee: String,
-  consigneeId: String,
-  udng: String,
-  cusCode: String,
-  descriptionOfGoods: String,
-  previousDocuments: String,
-  supportingDocuments: String,
-  additionalReferences: String,
-  additionalInformation: String,
-  transportDocuments: String,
-  commodityCode: String,
-  grossMass: String,
-  cOfDest: String,
-  netMass: String
+    declarationGoodsItemNumber: String,
+    goodsItemNumber: String,
+    packaging: String,
+    consignee: String,
+    consigneeId: String,
+    udng: String,
+    cusCode: String,
+    descriptionOfGoods: String,
+    previousDocuments: String,
+    supportingDocuments: String,
+    additionalReferences: String,
+    additionalInformation: String,
+    transportDocuments: String,
+    commodityCode: String,
+    grossMass: String,
+    cOfDest: String,
+    netMass: String
 )
 
 object ConsignmentItemViewModel {
@@ -61,4 +61,5 @@ object ConsignmentItemViewModel {
       cOfDest = consignmentItem.countryOfDestination.orElseBlank,
       netMass = consignmentItem.Commodity.GoodsMeasure.flatMap(_.netMass.map(_.asString)).orElseBlank
     )
+
 }

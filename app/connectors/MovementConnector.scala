@@ -38,12 +38,12 @@ trait MovementConnector extends HttpReadsTry with Logging {
   implicit val ec: ExecutionContext
 
   def getMessage(
-    movements: String,
-    movementId: String,
-    messageId: String,
-    version: Version
+      movements: String,
+      movementId: String,
+      messageId: String,
+      version: Version
   )(implicit ec: ExecutionContext, hc: HeaderCarrier): Future[Node] = {
-    val url    = url"${config.commonTransitConventionTradersUrl}movements/$movements/$movementId/messages/$messageId/body"
+    val url = url"${config.commonTransitConventionTradersUrl}movements/$movements/$movementId/messages/$messageId/body"
     val parser = SAXParserFactory.newInstance().newSAXParser()
     http
       .get(url)

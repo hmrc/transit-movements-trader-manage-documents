@@ -219,4 +219,5 @@ class ConsignmentItemViewModelSpec extends SpecBase {
       result.netMass mustEqual "100.0"
     }
   }
+
 }

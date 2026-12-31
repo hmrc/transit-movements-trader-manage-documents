@@ -19,7 +19,8 @@ package models.requests
 import models.Version
 import play.api.mvc.WrappedRequest
 
-case class VersionedRequest[A](request: AuthenticatedRequest[A], versionValue: Version) extends WrappedRequest[A](request) {
+case class VersionedRequest[A](request: AuthenticatedRequest[A], versionValue: Version)
+    extends WrappedRequest[A](request) {
 
   val eoriNumber: String = request.eoriNumber
 }

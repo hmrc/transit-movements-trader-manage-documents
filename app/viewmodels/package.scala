@@ -33,7 +33,7 @@ package object viewmodels {
     private val NarrowLineCharLength      = 45
     private val NarrowLineBlankCharLength = 80 // a narrow line with only spaces need approx. 80 characters
     private val WideLineCharLength        = NarrowLineCharLength * 2
-    private val WideLineBlankCharLength   = NarrowLineBlankCharLength * 2 // a narrow line with only spaces need approx. 160 characters
+    private val WideLineBlankCharLength = NarrowLineBlankCharLength * 2 // a narrow line with only spaces need approx. 160 characters
 
     def takeN(n: Int, chars: String = Ellipsis): String =
       if (value.length > n) {
@@ -47,6 +47,7 @@ package object viewmodels {
       case x if x.nonEmpty                      => s"$x."
       case _                                    => value
     }
+
     def adjustFor2NarrowLines: String = adjustForNNarrowLines(2)
     def adjustFor3NarrowLines: String = adjustForNNarrowLines(3)
 
@@ -140,6 +141,7 @@ package object viewmodels {
       val sample = takeSampleWithoutPeriod
       if (sample.trim.isEmpty) sample else s"$sample."
     }
+
   }
 
   implicit class RichOptionTSeq[T](value: Seq[Option[T]]) {
@@ -148,6 +150,7 @@ package object viewmodels {
       case head :: tail if tail.forall(_ == head) => head
       case _                                      => None
     }
+
   }
 
   implicit class RichStringOption(value: Option[String]) {
@@ -192,6 +195,7 @@ package object viewmodels {
       case Number0 => false
       case Number1 => true
     }
+
   }
 
   implicit class RichBigDecimal(value: BigDecimal) {
@@ -206,5 +210,7 @@ package object viewmodels {
       Some(value.city),
       Some(value.country)
     ).flatten.commaSeparate
+
   }
+
 }

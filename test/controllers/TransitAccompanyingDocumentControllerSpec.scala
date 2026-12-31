@@ -102,8 +102,15 @@ class TransitAccompanyingDocumentControllerSpec
             headers(result).get(CONTENT_DISPOSITION).value mustEqual s"""attachment; filename="TAD_$mrn.pdf""""
 
             verify(mockMessageService).getIE015MessageId(eqTo(departureId))(any(), any())
-            verify(mockMessageService).getDeclarationData(eqTo(departureId), eqTo(ie015MessageId), eqTo(version))(any(), any())
-            verify(mockMessageService).getReleaseForTransitNotification(eqTo(departureId), eqTo(messageId), eqTo(version))(any(), any())
+            verify(mockMessageService).getDeclarationData(eqTo(departureId), eqTo(ie015MessageId), eqTo(version))(
+              any(),
+              any()
+            )
+            verify(mockMessageService).getReleaseForTransitNotification(
+              eqTo(departureId),
+              eqTo(messageId),
+              eqTo(version)
+            )(any(), any())
             verify(mockPdfGenerator).generate(eqTo(ie015), eqTo(ie029))
         }
       }
@@ -131,4 +138,5 @@ class TransitAccompanyingDocumentControllerSpec
       }
     }
   }
+
 }

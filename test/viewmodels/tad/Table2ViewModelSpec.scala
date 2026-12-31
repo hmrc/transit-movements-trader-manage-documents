@@ -24,7 +24,11 @@ import org.scalacheck.Gen
 import org.scalatestplus.scalacheck.ScalaCheckPropertyChecks
 import viewmodels.DummyData
 
-class Table2ViewModelSpec extends SpecBase with DummyData with ScalaCheckPropertyChecks with IE029ScalaxbModelGenerators {
+class Table2ViewModelSpec
+    extends SpecBase
+    with DummyData
+    with ScalaCheckPropertyChecks
+    with IE029ScalaxbModelGenerators {
 
   private val lineWithSpaces = " " * 160
 
@@ -53,10 +57,10 @@ class Table2ViewModelSpec extends SpecBase with DummyData with ScalaCheckPropert
         )
 
       def transportEquipment(
-        i: Int,
-        containerIdentificationNumber: Int => Option[String],
-        seals: Seq[Int => Seal],
-        goodsReferences: Seq[Int => Int => GoodsReference]
+          i: Int,
+          containerIdentificationNumber: Int => Option[String],
+          seals: Seq[Int => Seal],
+          goodsReferences: Seq[Int => Int => GoodsReference]
       ): TransportEquipment =
         new TransportEquipment(
           sequenceNumber = i,
@@ -301,113 +305,107 @@ class Table2ViewModelSpec extends SpecBase with DummyData with ScalaCheckPropert
           identifier = s"sid$i"
         )
 
-      "when 1 transport equipment and 1 seal" in {
-        forAll(arbitrary[CC029CType], arbitrary[TransportEquipment]) {
-          (ie029, transportEquipment) =>
-            val data = ie029.copy(
-              Consignment = ie029.Consignment.copy(
-                TransportEquipment = Seq(
-                  transportEquipment.copy(
-                    sequenceNumber = 1,
-                    Seal = Seq(
-                      seal(1)
-                    )
+      "when 1 transport equipment and 1 seal" in
+        forAll(arbitrary[CC029CType], arbitrary[TransportEquipment]) { (ie029, transportEquipment) =>
+          val data = ie029.copy(
+            Consignment = ie029.Consignment.copy(
+              TransportEquipment = Seq(
+                transportEquipment.copy(
+                  sequenceNumber = 1,
+                  Seal = Seq(
+                    seal(1)
                   )
                 )
               )
             )
-            val result = Table2ViewModel(data)
-            result.seals mustEqual "1/sid1."
+          )
+          val result = Table2ViewModel(data)
+          result.seals mustEqual "1/sid1."
         }
-      }
 
-      "when <=3 transport equipment and multiple seals" in {
-        forAll(arbitrary[CC029CType], arbitrary[TransportEquipment]) {
-          (ie029, transportEquipment) =>
-            val data = ie029.copy(
-              Consignment = ie029.Consignment.copy(
-                TransportEquipment = Seq(
-                  transportEquipment.copy(
-                    sequenceNumber = 1,
-                    Seal = Seq(
-                      seal(1),
-                      seal(2),
-                      seal(3)
-                    )
-                  ),
-                  transportEquipment.copy(
-                    sequenceNumber = 2,
-                    Seal = Seq(
-                      seal(4),
-                      seal(5),
-                      seal(6)
-                    )
-                  ),
-                  transportEquipment.copy(
-                    sequenceNumber = 3,
-                    Seal = Seq(
-                      seal(7),
-                      seal(8),
-                      seal(9)
-                    )
+      "when <=3 transport equipment and multiple seals" in
+        forAll(arbitrary[CC029CType], arbitrary[TransportEquipment]) { (ie029, transportEquipment) =>
+          val data = ie029.copy(
+            Consignment = ie029.Consignment.copy(
+              TransportEquipment = Seq(
+                transportEquipment.copy(
+                  sequenceNumber = 1,
+                  Seal = Seq(
+                    seal(1),
+                    seal(2),
+                    seal(3)
+                  )
+                ),
+                transportEquipment.copy(
+                  sequenceNumber = 2,
+                  Seal = Seq(
+                    seal(4),
+                    seal(5),
+                    seal(6)
+                  )
+                ),
+                transportEquipment.copy(
+                  sequenceNumber = 3,
+                  Seal = Seq(
+                    seal(7),
+                    seal(8),
+                    seal(9)
                   )
                 )
               )
             )
-            val result = Table2ViewModel(data)
-            result.seals mustEqual "1/sid1-sid3; 2/sid4-sid6; 3/sid7-sid9."
+          )
+          val result = Table2ViewModel(data)
+          result.seals mustEqual "1/sid1-sid3; 2/sid4-sid6; 3/sid7-sid9."
         }
-      }
 
-      "when more than 3 transport equipments and multiple seals" in {
-        forAll(arbitrary[CC029CType], arbitrary[TransportEquipment]) {
-          (ie029, transportEquipment) =>
-            val data = ie029.copy(
-              Consignment = ie029.Consignment.copy(
-                TransportEquipment = Seq(
-                  transportEquipment.copy(
-                    sequenceNumber = 1,
-                    Seal = Seq(
-                      seal(1),
-                      seal(2),
-                      seal(3),
-                      seal(4)
-                    )
-                  ),
-                  transportEquipment.copy(
-                    sequenceNumber = 2,
-                    Seal = Seq(
-                      seal(1),
-                      seal(2),
-                      seal(3),
-                      seal(4)
-                    )
-                  ),
-                  transportEquipment.copy(
-                    sequenceNumber = 3,
-                    Seal = Seq(
-                      seal(1),
-                      seal(2),
-                      seal(3),
-                      seal(4)
-                    )
-                  ),
-                  transportEquipment.copy(
-                    sequenceNumber = 4,
-                    Seal = Seq(
-                      seal(1),
-                      seal(2),
-                      seal(3),
-                      seal(4)
-                    )
+      "when more than 3 transport equipments and multiple seals" in
+        forAll(arbitrary[CC029CType], arbitrary[TransportEquipment]) { (ie029, transportEquipment) =>
+          val data = ie029.copy(
+            Consignment = ie029.Consignment.copy(
+              TransportEquipment = Seq(
+                transportEquipment.copy(
+                  sequenceNumber = 1,
+                  Seal = Seq(
+                    seal(1),
+                    seal(2),
+                    seal(3),
+                    seal(4)
+                  )
+                ),
+                transportEquipment.copy(
+                  sequenceNumber = 2,
+                  Seal = Seq(
+                    seal(1),
+                    seal(2),
+                    seal(3),
+                    seal(4)
+                  )
+                ),
+                transportEquipment.copy(
+                  sequenceNumber = 3,
+                  Seal = Seq(
+                    seal(1),
+                    seal(2),
+                    seal(3),
+                    seal(4)
+                  )
+                ),
+                transportEquipment.copy(
+                  sequenceNumber = 4,
+                  Seal = Seq(
+                    seal(1),
+                    seal(2),
+                    seal(3),
+                    seal(4)
                   )
                 )
               )
             )
-            val result = Table2ViewModel(data)
-            result.seals mustEqual "1/sid1-sid4;...;4/sid1-sid4."
+          )
+          val result = Table2ViewModel(data)
+          result.seals mustEqual "1/sid1-sid4;...;4/sid1-sid4."
         }
-      }
     }
 
     "goodsReference" - {
@@ -417,67 +415,61 @@ class Table2ViewModelSpec extends SpecBase with DummyData with ScalaCheckPropert
           declarationGoodsItemNumber = i
         )
 
-      "when 1 goods reference" in {
-        forAll(arbitrary[CC029CType], arbitrary[TransportEquipment]) {
-          (ie029, transportEquipment) =>
-            val data = ie029.copy(
-              Consignment = ie029.Consignment.copy(
-                TransportEquipment = Seq(
-                  transportEquipment.copy(
-                    GoodsReference = Seq(
-                      goodsReference(1)
-                    )
+      "when 1 goods reference" in
+        forAll(arbitrary[CC029CType], arbitrary[TransportEquipment]) { (ie029, transportEquipment) =>
+          val data = ie029.copy(
+            Consignment = ie029.Consignment.copy(
+              TransportEquipment = Seq(
+                transportEquipment.copy(
+                  GoodsReference = Seq(
+                    goodsReference(1)
                   )
                 )
               )
             )
-            val result = Table2ViewModel(data)
-            result.goodsReferences mustEqual "1,1"
+          )
+          val result = Table2ViewModel(data)
+          result.goodsReferences mustEqual "1,1"
         }
-      }
 
-      "when 3 goods reference" in {
-        forAll(arbitrary[CC029CType], arbitrary[TransportEquipment]) {
-          (ie029, transportEquipment) =>
-            val data = ie029.copy(
-              Consignment = ie029.Consignment.copy(
-                TransportEquipment = Seq(
-                  transportEquipment.copy(
-                    GoodsReference = Seq(
-                      goodsReference(1),
-                      goodsReference(2),
-                      goodsReference(3)
-                    )
+      "when 3 goods reference" in
+        forAll(arbitrary[CC029CType], arbitrary[TransportEquipment]) { (ie029, transportEquipment) =>
+          val data = ie029.copy(
+            Consignment = ie029.Consignment.copy(
+              TransportEquipment = Seq(
+                transportEquipment.copy(
+                  GoodsReference = Seq(
+                    goodsReference(1),
+                    goodsReference(2),
+                    goodsReference(3)
                   )
                 )
               )
             )
-            val result = Table2ViewModel(data)
-            result.goodsReferences mustEqual "1,1; 2,2; 3,3"
+          )
+          val result = Table2ViewModel(data)
+          result.goodsReferences mustEqual "1,1; 2,2; 3,3"
         }
-      }
 
-      "when 4 goods reference" in {
-        forAll(arbitrary[CC029CType], arbitrary[TransportEquipment]) {
-          (ie029, transportEquipment) =>
-            val data = ie029.copy(
-              Consignment = ie029.Consignment.copy(
-                TransportEquipment = Seq(
-                  transportEquipment.copy(
-                    GoodsReference = Seq(
-                      goodsReference(1),
-                      goodsReference(2),
-                      goodsReference(3),
-                      goodsReference(4)
-                    )
+      "when 4 goods reference" in
+        forAll(arbitrary[CC029CType], arbitrary[TransportEquipment]) { (ie029, transportEquipment) =>
+          val data = ie029.copy(
+            Consignment = ie029.Consignment.copy(
+              TransportEquipment = Seq(
+                transportEquipment.copy(
+                  GoodsReference = Seq(
+                    goodsReference(1),
+                    goodsReference(2),
+                    goodsReference(3),
+                    goodsReference(4)
                   )
                 )
               )
             )
-            val result = Table2ViewModel(data)
-            result.goodsReferences mustEqual "1,1; 2,2; 3,3..."
+          )
+          val result = Table2ViewModel(data)
+          result.goodsReferences mustEqual "1,1; 2,2; 3,3..."
         }
-      }
     }
 
     "previousDocuments" - {
@@ -497,94 +489,86 @@ class Table2ViewModelSpec extends SpecBase with DummyData with ScalaCheckPropert
           complementOfInformation = Some(s"pcoi$i")
         )
 
-      "when there are previous documents at consignment level" in {
-        forAll(arbitrary[CC029CType]) {
-          ie029 =>
-            val data = ie029.copy(
-              Consignment = ie029.Consignment.copy(
-                PreviousDocument = Seq(
-                  consignmentPreviousDocument(1)
-                )
+      "when there are previous documents at consignment level" in
+        forAll(arbitrary[CC029CType]) { ie029 =>
+          val data = ie029.copy(
+            Consignment = ie029.Consignment.copy(
+              PreviousDocument = Seq(
+                consignmentPreviousDocument(1)
               )
             )
-            val result = Table2ViewModel(data)
-            result.previousDocuments mustEqual "1/ptv1/prn1/pcoi1." + lineWithSpaces
+          )
+          val result = Table2ViewModel(data)
+          result.previousDocuments mustEqual "1/ptv1/prn1/pcoi1." + lineWithSpaces
         }
-      }
 
-      "when there are previous documents for a single house consignment" in {
-        forAll(arbitrary[CC029CType], arbitrary[HouseConsignment]) {
-          (ie029, houseConsignment) =>
-            val data = ie029.copy(
-              Consignment = ie029.Consignment.copy(
-                HouseConsignment = Seq(
-                  houseConsignment.copy(
-                    PreviousDocument = Seq(
-                      houseConsignmentPreviousDocument(1)
-                    )
+      "when there are previous documents for a single house consignment" in
+        forAll(arbitrary[CC029CType], arbitrary[HouseConsignment]) { (ie029, houseConsignment) =>
+          val data = ie029.copy(
+            Consignment = ie029.Consignment.copy(
+              HouseConsignment = Seq(
+                houseConsignment.copy(
+                  PreviousDocument = Seq(
+                    houseConsignmentPreviousDocument(1)
                   )
                 )
               )
             )
-            val result = Table2ViewModel(data)
-            result.previousDocuments mustEqual "1/ptv1/prn1/pcoi1." + lineWithSpaces
+          )
+          val result = Table2ViewModel(data)
+          result.previousDocuments mustEqual "1/ptv1/prn1/pcoi1." + lineWithSpaces
         }
-      }
 
-      "when there are previous documents at consignment and house consignment level" in {
-        forAll(arbitrary[CC029CType], arbitrary[HouseConsignment]) {
-          (ie029, houseConsignment) =>
-            val data = ie029.copy(
-              Consignment = ie029.Consignment.copy(
-                PreviousDocument = Seq(
-                  consignmentPreviousDocument(1)
+      "when there are previous documents at consignment and house consignment level" in
+        forAll(arbitrary[CC029CType], arbitrary[HouseConsignment]) { (ie029, houseConsignment) =>
+          val data = ie029.copy(
+            Consignment = ie029.Consignment.copy(
+              PreviousDocument = Seq(
+                consignmentPreviousDocument(1)
+              ),
+              HouseConsignment = Seq(
+                houseConsignment.copy(
+                  PreviousDocument = Seq(
+                    houseConsignmentPreviousDocument(2),
+                    houseConsignmentPreviousDocument(3)
+                  )
+                )
+              )
+            )
+          )
+          val result = Table2ViewModel(data)
+          result.previousDocuments mustEqual "1/ptv1/prn1/pcoi1; 2/ptv2/prn2/pcoi2; 3/ptv3/prn3/pcoi3." + lineWithSpaces
+        }
+
+      "when there are more than 3 previous documents in total" in
+        forAll(arbitrary[CC029CType], arbitrary[HouseConsignment]) { (ie029, houseConsignment) =>
+          val data = ie029.copy(
+            Consignment = ie029.Consignment.copy(
+              PreviousDocument = Seq(
+                consignmentPreviousDocument(1)
+              ),
+              HouseConsignment = Seq(
+                houseConsignment.copy(
+                  PreviousDocument = Seq(
+                    houseConsignmentPreviousDocument(2)
+                  )
                 ),
-                HouseConsignment = Seq(
-                  houseConsignment.copy(
-                    PreviousDocument = Seq(
-                      houseConsignmentPreviousDocument(2),
-                      houseConsignmentPreviousDocument(3)
-                    )
+                houseConsignment.copy(
+                  PreviousDocument = Seq(
+                    houseConsignmentPreviousDocument(3)
                   )
-                )
-              )
-            )
-            val result = Table2ViewModel(data)
-            result.previousDocuments mustEqual "1/ptv1/prn1/pcoi1; 2/ptv2/prn2/pcoi2; 3/ptv3/prn3/pcoi3." + lineWithSpaces
-        }
-      }
-
-      "when there are more than 3 previous documents in total" in {
-        forAll(arbitrary[CC029CType], arbitrary[HouseConsignment]) {
-          (ie029, houseConsignment) =>
-            val data = ie029.copy(
-              Consignment = ie029.Consignment.copy(
-                PreviousDocument = Seq(
-                  consignmentPreviousDocument(1)
                 ),
-                HouseConsignment = Seq(
-                  houseConsignment.copy(
-                    PreviousDocument = Seq(
-                      houseConsignmentPreviousDocument(2)
-                    )
-                  ),
-                  houseConsignment.copy(
-                    PreviousDocument = Seq(
-                      houseConsignmentPreviousDocument(3)
-                    )
-                  ),
-                  houseConsignment.copy(
-                    PreviousDocument = Seq(
-                      houseConsignmentPreviousDocument(4)
-                    )
+                houseConsignment.copy(
+                  PreviousDocument = Seq(
+                    houseConsignmentPreviousDocument(4)
                   )
                 )
               )
             )
-            val result = Table2ViewModel(data)
-            result.previousDocuments mustEqual "1/ptv1/prn1/pcoi1;...;4/ptv4/prn4/pcoi4." + lineWithSpaces
+          )
+          val result = Table2ViewModel(data)
+          result.previousDocuments mustEqual "1/ptv1/prn1/pcoi1;...;4/ptv4/prn4/pcoi4." + lineWithSpaces
         }
-      }
 
       "when previous documents goes over 2 wide lines" in {
         def consignmentPreviousDocument(i: Int): ConsignmentPreviousDocument =
@@ -603,34 +587,33 @@ class Table2ViewModelSpec extends SpecBase with DummyData with ScalaCheckPropert
             complementOfInformation = Some(s"previous document $i complement of information")
           )
 
-        forAll(arbitrary[CC029CType], arbitrary[HouseConsignment]) {
-          (ie029, houseConsignment) =>
-            val data = ie029.copy(
-              Consignment = ie029.Consignment.copy(
-                PreviousDocument = Seq(
-                  consignmentPreviousDocument(1)
+        forAll(arbitrary[CC029CType], arbitrary[HouseConsignment]) { (ie029, houseConsignment) =>
+          val data = ie029.copy(
+            Consignment = ie029.Consignment.copy(
+              PreviousDocument = Seq(
+                consignmentPreviousDocument(1)
+              ),
+              HouseConsignment = Seq(
+                houseConsignment.copy(
+                  PreviousDocument = Seq(
+                    houseConsignmentPreviousDocument(2)
+                  )
                 ),
-                HouseConsignment = Seq(
-                  houseConsignment.copy(
-                    PreviousDocument = Seq(
-                      houseConsignmentPreviousDocument(2)
-                    )
-                  ),
-                  houseConsignment.copy(
-                    PreviousDocument = Seq(
-                      houseConsignmentPreviousDocument(3)
-                    )
-                  ),
-                  houseConsignment.copy(
-                    PreviousDocument = Seq(
-                      houseConsignmentPreviousDocument(4)
-                    )
+                houseConsignment.copy(
+                  PreviousDocument = Seq(
+                    houseConsignmentPreviousDocument(3)
+                  )
+                ),
+                houseConsignment.copy(
+                  PreviousDocument = Seq(
+                    houseConsignmentPreviousDocument(4)
                   )
                 )
               )
             )
-            val result = Table2ViewModel(data)
-            result.previousDocuments mustEqual "1/previous document 1 type value/previous document 1 reference number/previous document 1 complement of information;...;4/previous document 4 type value/previous document 4 refe..."
+          )
+          val result = Table2ViewModel(data)
+          result.previousDocuments mustEqual "1/previous document 1 type value/previous document 1 reference number/previous document 1 complement of information;...;4/previous document 4 type value/previous document 4 refe..."
         }
       }
     }
@@ -643,94 +626,86 @@ class Table2ViewModelSpec extends SpecBase with DummyData with ScalaCheckPropert
           referenceNumber = s"trn$i"
         )
 
-      "when there are transport documents at consignment level" in {
-        forAll(arbitrary[CC029CType]) {
-          ie029 =>
-            val data = ie029.copy(
-              Consignment = ie029.Consignment.copy(
-                TransportDocument = Seq(
-                  transportDocument(1)
-                )
+      "when there are transport documents at consignment level" in
+        forAll(arbitrary[CC029CType]) { ie029 =>
+          val data = ie029.copy(
+            Consignment = ie029.Consignment.copy(
+              TransportDocument = Seq(
+                transportDocument(1)
               )
             )
-            val result = Table2ViewModel(data)
-            result.transportDocuments mustEqual "1/ttv1/trn1." + lineWithSpaces
+          )
+          val result = Table2ViewModel(data)
+          result.transportDocuments mustEqual "1/ttv1/trn1." + lineWithSpaces
         }
-      }
 
-      "when there are transport documents for a single house consignment" in {
-        forAll(arbitrary[CC029CType], arbitrary[HouseConsignment]) {
-          (ie029, houseConsignment) =>
-            val data = ie029.copy(
-              Consignment = ie029.Consignment.copy(
-                HouseConsignment = Seq(
-                  houseConsignment.copy(
-                    TransportDocument = Seq(
-                      transportDocument(1)
-                    )
+      "when there are transport documents for a single house consignment" in
+        forAll(arbitrary[CC029CType], arbitrary[HouseConsignment]) { (ie029, houseConsignment) =>
+          val data = ie029.copy(
+            Consignment = ie029.Consignment.copy(
+              HouseConsignment = Seq(
+                houseConsignment.copy(
+                  TransportDocument = Seq(
+                    transportDocument(1)
                   )
                 )
               )
             )
-            val result = Table2ViewModel(data)
-            result.transportDocuments mustEqual "1/ttv1/trn1." + lineWithSpaces
+          )
+          val result = Table2ViewModel(data)
+          result.transportDocuments mustEqual "1/ttv1/trn1." + lineWithSpaces
         }
-      }
 
-      "when there are transport documents at consignment and house consignment level" in {
-        forAll(arbitrary[CC029CType], arbitrary[HouseConsignment]) {
-          (ie029, houseConsignment) =>
-            val data = ie029.copy(
-              Consignment = ie029.Consignment.copy(
-                TransportDocument = Seq(
-                  transportDocument(1)
+      "when there are transport documents at consignment and house consignment level" in
+        forAll(arbitrary[CC029CType], arbitrary[HouseConsignment]) { (ie029, houseConsignment) =>
+          val data = ie029.copy(
+            Consignment = ie029.Consignment.copy(
+              TransportDocument = Seq(
+                transportDocument(1)
+              ),
+              HouseConsignment = Seq(
+                houseConsignment.copy(
+                  TransportDocument = Seq(
+                    transportDocument(2),
+                    transportDocument(3)
+                  )
+                )
+              )
+            )
+          )
+          val result = Table2ViewModel(data)
+          result.transportDocuments mustEqual "1/ttv1/trn1; 2/ttv2/trn2; 3/ttv3/trn3." + lineWithSpaces
+        }
+
+      "when there are more than 3 transport documents in total" in
+        forAll(arbitrary[CC029CType], arbitrary[HouseConsignment]) { (ie029, houseConsignment) =>
+          val data = ie029.copy(
+            Consignment = ie029.Consignment.copy(
+              TransportDocument = Seq(
+                transportDocument(1)
+              ),
+              HouseConsignment = Seq(
+                houseConsignment.copy(
+                  TransportDocument = Seq(
+                    transportDocument(2)
+                  )
                 ),
-                HouseConsignment = Seq(
-                  houseConsignment.copy(
-                    TransportDocument = Seq(
-                      transportDocument(2),
-                      transportDocument(3)
-                    )
+                houseConsignment.copy(
+                  TransportDocument = Seq(
+                    transportDocument(3)
                   )
-                )
-              )
-            )
-            val result = Table2ViewModel(data)
-            result.transportDocuments mustEqual "1/ttv1/trn1; 2/ttv2/trn2; 3/ttv3/trn3." + lineWithSpaces
-        }
-      }
-
-      "when there are more than 3 transport documents in total" in {
-        forAll(arbitrary[CC029CType], arbitrary[HouseConsignment]) {
-          (ie029, houseConsignment) =>
-            val data = ie029.copy(
-              Consignment = ie029.Consignment.copy(
-                TransportDocument = Seq(
-                  transportDocument(1)
                 ),
-                HouseConsignment = Seq(
-                  houseConsignment.copy(
-                    TransportDocument = Seq(
-                      transportDocument(2)
-                    )
-                  ),
-                  houseConsignment.copy(
-                    TransportDocument = Seq(
-                      transportDocument(3)
-                    )
-                  ),
-                  houseConsignment.copy(
-                    TransportDocument = Seq(
-                      transportDocument(4)
-                    )
+                houseConsignment.copy(
+                  TransportDocument = Seq(
+                    transportDocument(4)
                   )
                 )
               )
             )
-            val result = Table2ViewModel(data)
-            result.transportDocuments mustEqual "1/ttv1/trn1;...;4/ttv4/trn4." + lineWithSpaces
+          )
+          val result = Table2ViewModel(data)
+          result.transportDocuments mustEqual "1/ttv1/trn1;...;4/ttv4/trn4." + lineWithSpaces
         }
-      }
 
       "when transport documents goes over 2 wide lines" in {
         def transportDocument(i: Int): TransportDocument =
@@ -740,34 +715,33 @@ class Table2ViewModelSpec extends SpecBase with DummyData with ScalaCheckPropert
             referenceNumber = s"transport document $i reference number"
           )
 
-        forAll(arbitrary[CC029CType], arbitrary[HouseConsignment]) {
-          (ie029, houseConsignment) =>
-            val data = ie029.copy(
-              Consignment = ie029.Consignment.copy(
-                TransportDocument = Seq(
-                  transportDocument(1)
+        forAll(arbitrary[CC029CType], arbitrary[HouseConsignment]) { (ie029, houseConsignment) =>
+          val data = ie029.copy(
+            Consignment = ie029.Consignment.copy(
+              TransportDocument = Seq(
+                transportDocument(1)
+              ),
+              HouseConsignment = Seq(
+                houseConsignment.copy(
+                  TransportDocument = Seq(
+                    transportDocument(2)
+                  )
                 ),
-                HouseConsignment = Seq(
-                  houseConsignment.copy(
-                    TransportDocument = Seq(
-                      transportDocument(2)
-                    )
-                  ),
-                  houseConsignment.copy(
-                    TransportDocument = Seq(
-                      transportDocument(3)
-                    )
-                  ),
-                  houseConsignment.copy(
-                    TransportDocument = Seq(
-                      transportDocument(4)
-                    )
+                houseConsignment.copy(
+                  TransportDocument = Seq(
+                    transportDocument(3)
+                  )
+                ),
+                houseConsignment.copy(
+                  TransportDocument = Seq(
+                    transportDocument(4)
                   )
                 )
               )
             )
-            val result = Table2ViewModel(data)
-            result.transportDocuments mustEqual "1/transport document 1 type value/transport document 1 reference number;...;4/transport document 4 type value/transport document 4 reference number."
+          )
+          val result = Table2ViewModel(data)
+          result.transportDocuments mustEqual "1/transport document 1 type value/transport document 1 reference number;...;4/transport document 4 type value/transport document 4 reference number."
         }
       }
     }
@@ -782,94 +756,86 @@ class Table2ViewModelSpec extends SpecBase with DummyData with ScalaCheckPropert
           complementOfInformation = Some(s"scoi$i")
         )
 
-      "when there are supporting documents at consignment level" in {
-        forAll(arbitrary[CC029CType]) {
-          ie029 =>
-            val data = ie029.copy(
-              Consignment = ie029.Consignment.copy(
-                SupportingDocument = Seq(
-                  supportingDocument(1)
-                )
+      "when there are supporting documents at consignment level" in
+        forAll(arbitrary[CC029CType]) { ie029 =>
+          val data = ie029.copy(
+            Consignment = ie029.Consignment.copy(
+              SupportingDocument = Seq(
+                supportingDocument(1)
               )
             )
-            val result = Table2ViewModel(data)
-            result.supportingDocuments mustEqual "1/stv1/srn1/1/scoi1." + lineWithSpaces
+          )
+          val result = Table2ViewModel(data)
+          result.supportingDocuments mustEqual "1/stv1/srn1/1/scoi1." + lineWithSpaces
         }
-      }
 
-      "when there are supporting documents for a single house consignment" in {
-        forAll(arbitrary[CC029CType], arbitrary[HouseConsignment]) {
-          (ie029, houseConsignment) =>
-            val data = ie029.copy(
-              Consignment = ie029.Consignment.copy(
-                HouseConsignment = Seq(
-                  houseConsignment.copy(
-                    SupportingDocument = Seq(
-                      supportingDocument(1)
-                    )
+      "when there are supporting documents for a single house consignment" in
+        forAll(arbitrary[CC029CType], arbitrary[HouseConsignment]) { (ie029, houseConsignment) =>
+          val data = ie029.copy(
+            Consignment = ie029.Consignment.copy(
+              HouseConsignment = Seq(
+                houseConsignment.copy(
+                  SupportingDocument = Seq(
+                    supportingDocument(1)
                   )
                 )
               )
             )
-            val result = Table2ViewModel(data)
-            result.supportingDocuments mustEqual "1/stv1/srn1/1/scoi1." + lineWithSpaces
+          )
+          val result = Table2ViewModel(data)
+          result.supportingDocuments mustEqual "1/stv1/srn1/1/scoi1." + lineWithSpaces
         }
-      }
 
-      "when there are supporting documents at consignment and house consignment level" in {
-        forAll(arbitrary[CC029CType], arbitrary[HouseConsignment]) {
-          (ie029, houseConsignment) =>
-            val data = ie029.copy(
-              Consignment = ie029.Consignment.copy(
-                SupportingDocument = Seq(
-                  supportingDocument(1)
+      "when there are supporting documents at consignment and house consignment level" in
+        forAll(arbitrary[CC029CType], arbitrary[HouseConsignment]) { (ie029, houseConsignment) =>
+          val data = ie029.copy(
+            Consignment = ie029.Consignment.copy(
+              SupportingDocument = Seq(
+                supportingDocument(1)
+              ),
+              HouseConsignment = Seq(
+                houseConsignment.copy(
+                  SupportingDocument = Seq(
+                    supportingDocument(2),
+                    supportingDocument(3)
+                  )
+                )
+              )
+            )
+          )
+          val result = Table2ViewModel(data)
+          result.supportingDocuments mustEqual "1/stv1/srn1/1/scoi1; 2/stv2/srn2/2/scoi2; 3/stv3/srn3/3/scoi3." + lineWithSpaces
+        }
+
+      "when there are more than 3 supporting documents in total" in
+        forAll(arbitrary[CC029CType], arbitrary[HouseConsignment]) { (ie029, houseConsignment) =>
+          val data = ie029.copy(
+            Consignment = ie029.Consignment.copy(
+              SupportingDocument = Seq(
+                supportingDocument(1)
+              ),
+              HouseConsignment = Seq(
+                houseConsignment.copy(
+                  SupportingDocument = Seq(
+                    supportingDocument(2)
+                  )
                 ),
-                HouseConsignment = Seq(
-                  houseConsignment.copy(
-                    SupportingDocument = Seq(
-                      supportingDocument(2),
-                      supportingDocument(3)
-                    )
+                houseConsignment.copy(
+                  SupportingDocument = Seq(
+                    supportingDocument(3)
                   )
-                )
-              )
-            )
-            val result = Table2ViewModel(data)
-            result.supportingDocuments mustEqual "1/stv1/srn1/1/scoi1; 2/stv2/srn2/2/scoi2; 3/stv3/srn3/3/scoi3." + lineWithSpaces
-        }
-      }
-
-      "when there are more than 3 supporting documents in total" in {
-        forAll(arbitrary[CC029CType], arbitrary[HouseConsignment]) {
-          (ie029, houseConsignment) =>
-            val data = ie029.copy(
-              Consignment = ie029.Consignment.copy(
-                SupportingDocument = Seq(
-                  supportingDocument(1)
                 ),
-                HouseConsignment = Seq(
-                  houseConsignment.copy(
-                    SupportingDocument = Seq(
-                      supportingDocument(2)
-                    )
-                  ),
-                  houseConsignment.copy(
-                    SupportingDocument = Seq(
-                      supportingDocument(3)
-                    )
-                  ),
-                  houseConsignment.copy(
-                    SupportingDocument = Seq(
-                      supportingDocument(4)
-                    )
+                houseConsignment.copy(
+                  SupportingDocument = Seq(
+                    supportingDocument(4)
                   )
                 )
               )
             )
-            val result = Table2ViewModel(data)
-            result.supportingDocuments mustEqual "1/stv1/srn1/1/scoi1;...;4/stv4/srn4/4/scoi4." + lineWithSpaces
+          )
+          val result = Table2ViewModel(data)
+          result.supportingDocuments mustEqual "1/stv1/srn1/1/scoi1;...;4/stv4/srn4/4/scoi4." + lineWithSpaces
         }
-      }
 
       "when supporting documents goes over 2 wide lines" in {
         def supportingDocument(i: Int): SupportingDocument =
@@ -881,34 +847,33 @@ class Table2ViewModelSpec extends SpecBase with DummyData with ScalaCheckPropert
             complementOfInformation = Some(s"supporting document $i complement of information")
           )
 
-        forAll(arbitrary[CC029CType], arbitrary[HouseConsignment]) {
-          (ie029, houseConsignment) =>
-            val data = ie029.copy(
-              Consignment = ie029.Consignment.copy(
-                SupportingDocument = Seq(
-                  supportingDocument(1)
+        forAll(arbitrary[CC029CType], arbitrary[HouseConsignment]) { (ie029, houseConsignment) =>
+          val data = ie029.copy(
+            Consignment = ie029.Consignment.copy(
+              SupportingDocument = Seq(
+                supportingDocument(1)
+              ),
+              HouseConsignment = Seq(
+                houseConsignment.copy(
+                  SupportingDocument = Seq(
+                    supportingDocument(2)
+                  )
                 ),
-                HouseConsignment = Seq(
-                  houseConsignment.copy(
-                    SupportingDocument = Seq(
-                      supportingDocument(2)
-                    )
-                  ),
-                  houseConsignment.copy(
-                    SupportingDocument = Seq(
-                      supportingDocument(3)
-                    )
-                  ),
-                  houseConsignment.copy(
-                    SupportingDocument = Seq(
-                      supportingDocument(4)
-                    )
+                houseConsignment.copy(
+                  SupportingDocument = Seq(
+                    supportingDocument(3)
+                  )
+                ),
+                houseConsignment.copy(
+                  SupportingDocument = Seq(
+                    supportingDocument(4)
                   )
                 )
               )
             )
-            val result = Table2ViewModel(data)
-            result.supportingDocuments mustEqual "1/supporting document 1 type value/supporting document 1 reference number/1/supporting document 1 complement of information;...;4/supporting document 4 type value/supporting doc..."
+          )
+          val result = Table2ViewModel(data)
+          result.supportingDocuments mustEqual "1/supporting document 1 type value/supporting document 1 reference number/1/supporting document 1 complement of information;...;4/supporting document 4 type value/supporting doc..."
         }
       }
     }
@@ -998,169 +963,159 @@ class Table2ViewModelSpec extends SpecBase with DummyData with ScalaCheckPropert
         result.transportCharges mustEqual "cmop"
       }
 
-      "when there are transport charges for a single house consignment" in {
-        forAll(arbitrary[CC029CType], arbitrary[HouseConsignment]) {
-          (ie029, houseConsignment) =>
-            val data = ie029.copy(
-              Consignment = ie029.Consignment.copy(
-                HouseConsignment = Seq(
-                  houseConsignment.copy(
-                    TransportCharges = Some(
-                      new TransportCharges(
-                        methodOfPayment = "hcmop"
-                      )
+      "when there are transport charges for a single house consignment" in
+        forAll(arbitrary[CC029CType], arbitrary[HouseConsignment]) { (ie029, houseConsignment) =>
+          val data = ie029.copy(
+            Consignment = ie029.Consignment.copy(
+              HouseConsignment = Seq(
+                houseConsignment.copy(
+                  TransportCharges = Some(
+                    new TransportCharges(
+                      methodOfPayment = "hcmop"
                     )
                   )
                 )
               )
             )
-            val result = Table2ViewModel(data)
-            result.transportCharges mustEqual "hcmop"
+          )
+          val result = Table2ViewModel(data)
+          result.transportCharges mustEqual "hcmop"
         }
-      }
 
-      "when there are transport charges for three house consignments" in {
-        forAll(arbitrary[CC029CType], arbitrary[HouseConsignment]) {
-          (ie029, houseConsignment) =>
-            val data = ie029.copy(
-              Consignment = ie029.Consignment.copy(
-                HouseConsignment = Seq(
-                  houseConsignment.copy(
-                    TransportCharges = Some(
-                      new TransportCharges(
-                        methodOfPayment = "mop1"
-                      )
+      "when there are transport charges for three house consignments" in
+        forAll(arbitrary[CC029CType], arbitrary[HouseConsignment]) { (ie029, houseConsignment) =>
+          val data = ie029.copy(
+            Consignment = ie029.Consignment.copy(
+              HouseConsignment = Seq(
+                houseConsignment.copy(
+                  TransportCharges = Some(
+                    new TransportCharges(
+                      methodOfPayment = "mop1"
                     )
-                  ),
-                  houseConsignment.copy(
-                    TransportCharges = Some(
-                      new TransportCharges(
-                        methodOfPayment = "mop2"
-                      )
-                    )
-                  ),
-                  houseConsignment.copy(
-                    TransportCharges = Some(
-                      new TransportCharges(
-                        methodOfPayment = "mop3"
-                      )
-                    )
-                  )
-                )
-              )
-            )
-            val result = Table2ViewModel(data)
-            result.transportCharges mustEqual "mop1; mop2; mop3"
-        }
-      }
-
-      "when there are transport charges for four house consignments" in {
-        forAll(arbitrary[CC029CType], arbitrary[HouseConsignment]) {
-          (ie029, houseConsignment) =>
-            val data = ie029.copy(
-              Consignment = ie029.Consignment.copy(
-                HouseConsignment = Seq(
-                  houseConsignment.copy(
-                    TransportCharges = Some(
-                      new TransportCharges(
-                        methodOfPayment = "mop1"
-                      )
-                    )
-                  ),
-                  houseConsignment.copy(
-                    TransportCharges = Some(
-                      new TransportCharges(
-                        methodOfPayment = "mop2"
-                      )
-                    )
-                  ),
-                  houseConsignment.copy(
-                    TransportCharges = Some(
-                      new TransportCharges(
-                        methodOfPayment = "mop3"
-                      )
-                    )
-                  ),
-                  houseConsignment.copy(
-                    TransportCharges = Some(
-                      new TransportCharges(
-                        methodOfPayment = "mop4"
-                      )
-                    )
-                  )
-                )
-              )
-            )
-            val result = Table2ViewModel(data)
-            result.transportCharges mustEqual "mop1; mop2; mop3..."
-        }
-      }
-
-      "when there are transport charges at consignment level and one house consignment" in {
-        forAll(arbitrary[CC029CType], arbitrary[HouseConsignment]) {
-          (ie029, houseConsignment) =>
-            val data = ie029.copy(
-              Consignment = ie029.Consignment.copy(
-                TransportCharges = Some(
-                  new TransportCharges(
-                    methodOfPayment = "cmop"
                   )
                 ),
-                HouseConsignment = Seq(
-                  houseConsignment.copy(
-                    TransportCharges = Some(
-                      new TransportCharges(
-                        methodOfPayment = "mop1"
-                      )
+                houseConsignment.copy(
+                  TransportCharges = Some(
+                    new TransportCharges(
+                      methodOfPayment = "mop2"
                     )
-                  )
-                )
-              )
-            )
-            val result = Table2ViewModel(data)
-            result.transportCharges mustEqual "cmop; mop1"
-        }
-      }
-
-      "when more than 20 characters" in {
-        forAll(arbitrary[CC029CType], arbitrary[HouseConsignment]) {
-          (ie029, houseConsignment) =>
-            val data = ie029.copy(
-              Consignment = ie029.Consignment.copy(
-                TransportCharges = Some(
-                  new TransportCharges(
-                    methodOfPayment = "cmop"
                   )
                 ),
-                HouseConsignment = Seq(
-                  houseConsignment.copy(
-                    TransportCharges = Some(
-                      new TransportCharges(
-                        methodOfPayment = "hcmop1"
-                      )
-                    )
-                  ),
-                  houseConsignment.copy(
-                    TransportCharges = Some(
-                      new TransportCharges(
-                        methodOfPayment = "hcmop2"
-                      )
-                    )
-                  ),
-                  houseConsignment.copy(
-                    TransportCharges = Some(
-                      new TransportCharges(
-                        methodOfPayment = "hcmop3"
-                      )
+                houseConsignment.copy(
+                  TransportCharges = Some(
+                    new TransportCharges(
+                      methodOfPayment = "mop3"
                     )
                   )
                 )
               )
             )
-            val result = Table2ViewModel(data)
-            result.transportCharges mustEqual "cmop; hcmop1; hcm..."
+          )
+          val result = Table2ViewModel(data)
+          result.transportCharges mustEqual "mop1; mop2; mop3"
         }
-      }
+
+      "when there are transport charges for four house consignments" in
+        forAll(arbitrary[CC029CType], arbitrary[HouseConsignment]) { (ie029, houseConsignment) =>
+          val data = ie029.copy(
+            Consignment = ie029.Consignment.copy(
+              HouseConsignment = Seq(
+                houseConsignment.copy(
+                  TransportCharges = Some(
+                    new TransportCharges(
+                      methodOfPayment = "mop1"
+                    )
+                  )
+                ),
+                houseConsignment.copy(
+                  TransportCharges = Some(
+                    new TransportCharges(
+                      methodOfPayment = "mop2"
+                    )
+                  )
+                ),
+                houseConsignment.copy(
+                  TransportCharges = Some(
+                    new TransportCharges(
+                      methodOfPayment = "mop3"
+                    )
+                  )
+                ),
+                houseConsignment.copy(
+                  TransportCharges = Some(
+                    new TransportCharges(
+                      methodOfPayment = "mop4"
+                    )
+                  )
+                )
+              )
+            )
+          )
+          val result = Table2ViewModel(data)
+          result.transportCharges mustEqual "mop1; mop2; mop3..."
+        }
+
+      "when there are transport charges at consignment level and one house consignment" in
+        forAll(arbitrary[CC029CType], arbitrary[HouseConsignment]) { (ie029, houseConsignment) =>
+          val data = ie029.copy(
+            Consignment = ie029.Consignment.copy(
+              TransportCharges = Some(
+                new TransportCharges(
+                  methodOfPayment = "cmop"
+                )
+              ),
+              HouseConsignment = Seq(
+                houseConsignment.copy(
+                  TransportCharges = Some(
+                    new TransportCharges(
+                      methodOfPayment = "mop1"
+                    )
+                  )
+                )
+              )
+            )
+          )
+          val result = Table2ViewModel(data)
+          result.transportCharges mustEqual "cmop; mop1"
+        }
+
+      "when more than 20 characters" in
+        forAll(arbitrary[CC029CType], arbitrary[HouseConsignment]) { (ie029, houseConsignment) =>
+          val data = ie029.copy(
+            Consignment = ie029.Consignment.copy(
+              TransportCharges = Some(
+                new TransportCharges(
+                  methodOfPayment = "cmop"
+                )
+              ),
+              HouseConsignment = Seq(
+                houseConsignment.copy(
+                  TransportCharges = Some(
+                    new TransportCharges(
+                      methodOfPayment = "hcmop1"
+                    )
+                  )
+                ),
+                houseConsignment.copy(
+                  TransportCharges = Some(
+                    new TransportCharges(
+                      methodOfPayment = "hcmop2"
+                    )
+                  )
+                ),
+                houseConsignment.copy(
+                  TransportCharges = Some(
+                    new TransportCharges(
+                      methodOfPayment = "hcmop3"
+                    )
+                  )
+                )
+              )
+            )
+          )
+          val result = Table2ViewModel(data)
+          result.transportCharges mustEqual "cmop; hcmop1; hcm..."
+        }
     }
 
     "additionalInformation" - {
@@ -1242,7 +1197,12 @@ class Table2ViewModelSpec extends SpecBase with DummyData with ScalaCheckPropert
           currency = Some(s"${i}c$j")
         )
 
-      def guarantee(i: Int, guaranteeType: String, guaranteeReferences: Seq[Int => GuaranteeReference], otherGuaranteeRef: Option[String] = None): Guarantee =
+      def guarantee(
+          i: Int,
+          guaranteeType: String,
+          guaranteeReferences: Seq[Int => GuaranteeReference],
+          otherGuaranteeRef: Option[String] = None
+      ): Guarantee =
         new Guarantee(
           sequenceNumber = i,
           guaranteeType = guaranteeType,
@@ -1251,87 +1211,79 @@ class Table2ViewModelSpec extends SpecBase with DummyData with ScalaCheckPropert
         )
 
       "Guarantee Type 0/1/2/4/9" - {
-        "when 1 guarantee with 3 guarantee references" in {
-          forAll(Gen.oneOf("0", "1", "2", "4", "9")) {
-            guaranteeType =>
-              val data = cc029c.copy(
-                Guarantee = Seq(
-                  guarantee(
-                    1,
-                    guaranteeType,
-                    Seq(
-                      guaranteeReference(1),
-                      guaranteeReference(2),
-                      guaranteeReference(3)
-                    ),
-                    None
-                  )
-                )
-              )
-              val result = Table2ViewModel(data)
-              result.guarantees mustEqual s"1/$guaranteeType/1grn1; 1grn2; 1grn3." + lineWithSpaces
-          }
-        }
-
-        "when 1 guarantee with 4 guarantee references" in {
-          forAll(Gen.oneOf("0", "1", "2", "4", "9")) {
-            guaranteeType =>
-              val data = cc029c.copy(
-                Guarantee = Seq(
-                  guarantee(
-                    1,
-                    guaranteeType,
-                    Seq(
-                      guaranteeReference(1),
-                      guaranteeReference(2),
-                      guaranteeReference(3),
-                      guaranteeReference(4)
-                    ),
-                    None
-                  )
-                )
-              )
-              val result = Table2ViewModel(data)
-              result.guarantees mustEqual s"1/$guaranteeType/1grn1;...;1grn4." + lineWithSpaces
-          }
-        }
-      }
-
-      "Guarantee Type 3 or 8" in {
-        forAll(Gen.oneOf("3", "8")) {
-          guaranteeType =>
+        "when 1 guarantee with 3 guarantee references" in
+          forAll(Gen.oneOf("0", "1", "2", "4", "9")) { guaranteeType =>
             val data = cc029c.copy(
               Guarantee = Seq(
                 guarantee(
                   1,
                   guaranteeType,
-                  Seq(),
-                  otherGuaranteeRef = Some("other1")
-                )
-              )
-            )
-            val result = Table2ViewModel(data)
-            result.guarantees mustEqual s"1/$guaranteeType/other1." + lineWithSpaces
-        }
-      }
-
-      "Guarantee Type 5 or A" in {
-        forAll(Gen.oneOf("5", "A")) {
-          guaranteeType =>
-            val data = cc029c.copy(
-              Guarantee = Seq(
-                guarantee(
-                  1,
-                  guaranteeType,
-                  Seq(),
+                  Seq(
+                    guaranteeReference(1),
+                    guaranteeReference(2),
+                    guaranteeReference(3)
+                  ),
                   None
                 )
               )
             )
             val result = Table2ViewModel(data)
-            result.guarantees mustEqual s"1/$guaranteeType." + lineWithSpaces
-        }
+            result.guarantees mustEqual s"1/$guaranteeType/1grn1; 1grn2; 1grn3." + lineWithSpaces
+          }
+
+        "when 1 guarantee with 4 guarantee references" in
+          forAll(Gen.oneOf("0", "1", "2", "4", "9")) { guaranteeType =>
+            val data = cc029c.copy(
+              Guarantee = Seq(
+                guarantee(
+                  1,
+                  guaranteeType,
+                  Seq(
+                    guaranteeReference(1),
+                    guaranteeReference(2),
+                    guaranteeReference(3),
+                    guaranteeReference(4)
+                  ),
+                  None
+                )
+              )
+            )
+            val result = Table2ViewModel(data)
+            result.guarantees mustEqual s"1/$guaranteeType/1grn1;...;1grn4." + lineWithSpaces
+          }
       }
+
+      "Guarantee Type 3 or 8" in
+        forAll(Gen.oneOf("3", "8")) { guaranteeType =>
+          val data = cc029c.copy(
+            Guarantee = Seq(
+              guarantee(
+                1,
+                guaranteeType,
+                Seq(),
+                otherGuaranteeRef = Some("other1")
+              )
+            )
+          )
+          val result = Table2ViewModel(data)
+          result.guarantees mustEqual s"1/$guaranteeType/other1." + lineWithSpaces
+        }
+
+      "Guarantee Type 5 or A" in
+        forAll(Gen.oneOf("5", "A")) { guaranteeType =>
+          val data = cc029c.copy(
+            Guarantee = Seq(
+              guarantee(
+                1,
+                guaranteeType,
+                Seq(),
+                None
+              )
+            )
+          )
+          val result = Table2ViewModel(data)
+          result.guarantees mustEqual s"1/$guaranteeType." + lineWithSpaces
+        }
 
       "Mixed Guarantee Types" - {
         "less than or equal to 3 types" - {
@@ -1597,4 +1549,5 @@ class Table2ViewModelSpec extends SpecBase with DummyData with ScalaCheckPropert
       }
     }
   }
+
 }

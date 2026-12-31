@@ -20,64 +20,64 @@ import generated.*
 
 package object tad {
 
-  type TransitOperation                         = TransitOperationType08 // TransitOperationType12
-  type Authorisation                            = AuthorisationType02
-  type CustomsOfficeOfDeparture                 = CustomsOfficeOfDepartureType05 // CustomsOfficeOfDepartureType03
-  type CustomsOfficeOfDestinationDeclared       = CustomsOfficeOfDestinationDeclaredType01
-  type CustomsOfficeOfTransitDeclared           = CustomsOfficeOfTransitDeclaredType06 // CustomsOfficeOfTransitDeclaredType04
+  type TransitOperation                   = TransitOperationType08               // TransitOperationType12
+  type Authorisation                      = AuthorisationType02
+  type CustomsOfficeOfDeparture           = CustomsOfficeOfDepartureType05       // CustomsOfficeOfDepartureType03
+  type CustomsOfficeOfDestinationDeclared = CustomsOfficeOfDestinationDeclaredType01
+  type CustomsOfficeOfTransitDeclared     = CustomsOfficeOfTransitDeclaredType06 // CustomsOfficeOfTransitDeclaredType04
   type CustomsOfficeOfExitForTransitDeclared    = CustomsOfficeOfExitForTransitDeclaredType02
   type HolderOfTheTransitProcedure              = HolderOfTheTransitProcedureType23 // HolderOfTheTransitProcedureType05
-  type HolderOfTheTransitProcedureAddress       = AddressType14 // AddressType07
-  type HolderOfTheTransitProcedureContactPerson = ContactPersonType03 // AddressType07
-  type Representative                           = RepresentativeType06 // RepresentativeType02
+  type HolderOfTheTransitProcedureAddress       = AddressType14                     // AddressType07
+  type HolderOfTheTransitProcedureContactPerson = ContactPersonType03               // AddressType07
+  type Representative                           = RepresentativeType06              // RepresentativeType02
   type RepresentativeContactPerson              = ContactPersonType03
-  type ControlResult                            = ControlResultType04 // ControlResultType02
-  type Guarantee                                = GuaranteeType05 // GuaranteeType03
-  type GuaranteeReference                       = CUSTOM_GuaranteeReferenceType03 // CUSTOM_GuaranteeReferenceType01
-  type Consignment                              = ConsignmentType04 // CUSTOM_ConsignmentType04
+  type ControlResult                            = ControlResultType04               // ControlResultType02
+  type Guarantee                                = GuaranteeType05                   // GuaranteeType03
+  type GuaranteeReference                       = CUSTOM_GuaranteeReferenceType03   // CUSTOM_GuaranteeReferenceType01
+  type Consignment                              = ConsignmentType04                 // CUSTOM_ConsignmentType04
 
-  type Carrier                               = CarrierType06 // CarrierType03
-  type CarrierContactPerson                  = ContactPersonType03
-  type ConsignmentConsignor                  = ConsignorType03
-  type ConsignmentConsignorAddress           = AddressType14
-  type ConsignmentConsignorContactPerson     = ContactPersonType03 // ContactPersonType01
-  type Consignee                             = ConsigneeType05 // ConsigneeType04
-  type ConsigneeAddress                      = AddressType14
-  type AdditionalSupplyChainActor            = AdditionalSupplyChainActorType01 // AdditionalSupplyChainActorType
-  type TransportEquipment                    = TransportEquipmentType03 // TransportEquipmentType05
-  type Seal                                  = SealType01 // SealType04
-  type GoodsReference                        = GoodsReferenceType01
-  type LocationOfGoods                       = LocationOfGoodsType04 // LocationOfGoodsType02
-  type LocationOfGoodsCustomsOffice          = CustomsOfficeType02
-  type LocationOfGoodsContactPerson          = ContactPersonType01 // ContactPersonType02
-  type EconomicOperator                      = EconomicOperatorType02
-  type LocationOfGoodsAddress                = AddressType06 // AddressType02
-  type LocationOfGoodsPostcodeAddress        = PostcodeAddressType // PostcodeAddressType01
-  type GNSS                                  = GNSSType
-  type ConsignmentDepartureTransportMeans    = CUSTOM_DepartureTransportMeansType01 // CUSTOM_DepartureTransportMeansType02
-  type CountryOfRoutingOfConsignment         = CountryOfRoutingOfConsignmentType02 // CountryOfRoutingOfConsignmentType01
+  type Carrier                            = CarrierType06                        // CarrierType03
+  type CarrierContactPerson               = ContactPersonType03
+  type ConsignmentConsignor               = ConsignorType03
+  type ConsignmentConsignorAddress        = AddressType14
+  type ConsignmentConsignorContactPerson  = ContactPersonType03                  // ContactPersonType01
+  type Consignee                          = ConsigneeType05                      // ConsigneeType04
+  type ConsigneeAddress                   = AddressType14
+  type AdditionalSupplyChainActor         = AdditionalSupplyChainActorType01     // AdditionalSupplyChainActorType
+  type TransportEquipment                 = TransportEquipmentType03             // TransportEquipmentType05
+  type Seal                               = SealType01                           // SealType04
+  type GoodsReference                     = GoodsReferenceType01
+  type LocationOfGoods                    = LocationOfGoodsType04                // LocationOfGoodsType02
+  type LocationOfGoodsCustomsOffice       = CustomsOfficeType02
+  type LocationOfGoodsContactPerson       = ContactPersonType01                  // ContactPersonType02
+  type EconomicOperator                   = EconomicOperatorType02
+  type LocationOfGoodsAddress             = AddressType06                        // AddressType02
+  type LocationOfGoodsPostcodeAddress     = PostcodeAddressType                  // PostcodeAddressType01
+  type GNSS                               = GNSSType
+  type ConsignmentDepartureTransportMeans = CUSTOM_DepartureTransportMeansType01 // CUSTOM_DepartureTransportMeansType02
+  type CountryOfRoutingOfConsignment      = CountryOfRoutingOfConsignmentType02  // CountryOfRoutingOfConsignmentType01
   type ConsignmentActiveBorderTransportMeans = CUSTOM_ActiveBorderTransportMeansType03 // CUSTOM_ActiveBorderTransportMeansType01
-  type PlaceOfLoading                        = PlaceOfLoadingType // PlaceOfLoadingType02
-  type PlaceOfUnloading                      = PlaceOfUnloadingType // PlaceOfUnloadingType02
-  type ConsignmentPreviousDocument           = PreviousDocumentType05 // PreviousDocumentType06
-  type SupportingDocument                    = SupportingDocumentType03 // SupportingDocumentType03
-  type TransportDocument                     = TransportDocumentType01 // TransportDocumentType02
-  type ConsignmentAdditionalReference        = AdditionalReferenceType02 // AdditionalReferenceType03
-  type AdditionalInformation                 = AdditionalInformationType02
-  type TransportCharges                      = TransportChargesType01 // TransportChargesType
-  type HouseConsignment                      = HouseConsignmentType03 // CUSTOM_HouseConsignmentType03
+  type PlaceOfLoading                 = PlaceOfLoadingType        // PlaceOfLoadingType02
+  type PlaceOfUnloading               = PlaceOfUnloadingType      // PlaceOfUnloadingType02
+  type ConsignmentPreviousDocument    = PreviousDocumentType05    // PreviousDocumentType06
+  type SupportingDocument             = SupportingDocumentType03  // SupportingDocumentType03
+  type TransportDocument              = TransportDocumentType01   // TransportDocumentType02
+  type ConsignmentAdditionalReference = AdditionalReferenceType02 // AdditionalReferenceType03
+  type AdditionalInformation          = AdditionalInformationType02
+  type TransportCharges               = TransportChargesType01    // TransportChargesType
+  type HouseConsignment               = HouseConsignmentType03    // CUSTOM_HouseConsignmentType03
 
-  type HouseConsignmentConsignor               = ConsignorType10 // ConsignorType04
+  type HouseConsignmentConsignor               = ConsignorType10               // ConsignorType04
   type HouseConsignmentConsignorAddress        = AddressType14
   type HouseConsignmentConsignorContactPerson  = ContactPersonType03
   type HouseConsignmentDepartureTransportMeans = DepartureTransportMeansType01 // DepartureTransportMeansType02
-  type HouseConsignmentPreviousDocument        = PreviousDocumentType06 // PreviousDocumentType07
-  type HouseConsignmentAdditionalReference     = AdditionalReferenceType02 // AdditionalReferenceType03
-  type ConsignmentItem                         = ConsignmentItemType03 // CUSTOM_ConsignmentItemType03
+  type HouseConsignmentPreviousDocument        = PreviousDocumentType06        // PreviousDocumentType07
+  type HouseConsignmentAdditionalReference     = AdditionalReferenceType02     // AdditionalReferenceType03
+  type ConsignmentItem                         = ConsignmentItemType03         // CUSTOM_ConsignmentItemType03
 
-  type Commodity                          = CommodityType09 // CUSTOM_CommodityType08
-  type Packaging                          = PackagingType01 // PackagingType02
-  type ConsignmentItemPreviousDocument    = PreviousDocumentType08 // PreviousDocumentType03
+  type Commodity                          = CommodityType09           // CUSTOM_CommodityType08
+  type Packaging                          = PackagingType01           // PackagingType02
+  type ConsignmentItemPreviousDocument    = PreviousDocumentType08    // PreviousDocumentType03
   type ConsignmentItemAdditionalReference = AdditionalReferenceType01 // AdditionalReferenceType02
 
   type CommodityCode  = CommodityCodeType05
@@ -123,6 +123,7 @@ package object tad {
       Some(value.referenceNumber),
       value.arrivalDateAndTimeEstimated.map(_.dateAndTimeString)
     ).flatten.commaSeparate
+
   }
 
   implicit class RichCustomsOfficeOfExitForTransitDeclared(value: CustomsOfficeOfExitForTransitDeclared) {
@@ -131,6 +132,7 @@ package object tad {
       Some(value.sequenceNumber.toString),
       Some(value.referenceNumber)
     ).flatten.commaSeparate
+
   }
 
   implicit class RichHolderOfTheTransitProcedure(value: HolderOfTheTransitProcedure) {
@@ -140,6 +142,7 @@ package object tad {
       value.name,
       value.Address.map(_.asString)
     ).flatten.slashSeparate
+
   }
 
   implicit class RichRepresentative(value: Representative) {
@@ -153,9 +156,12 @@ package object tad {
       Seq(
         Some(value.sequenceNumber.toString),
         Some(value.guaranteeType),
-        Option.when(value.GuaranteeReference.nonEmpty)(value.GuaranteeReference.flatMap(_.asString).takeSampleWithoutPeriod),
+        Option.when(value.GuaranteeReference.nonEmpty)(
+          value.GuaranteeReference.flatMap(_.asString).takeSampleWithoutPeriod
+        ),
         value.otherGuaranteeReference
       ).flatten.slashSeparate
+
   }
 
   implicit class RichConsignmentConsignor(value: ConsignmentConsignor) {
@@ -164,6 +170,7 @@ package object tad {
       value.name,
       value.Address.map(_.asString)
     ).flatten.slashSeparate
+
   }
 
   implicit class RichConsignee(value: Consignee) {
@@ -189,6 +196,7 @@ package object tad {
       if (value.numberOfSeals == 0) None else Some(value.numberOfSeals.toString),
       Some(value.GoodsReference.map(_.declarationGoodsItemNumber.toString).firstAndLast("-"))
     ).flatten.slashSeparate
+
   }
 
   implicit class RichLocationOfGoods(value: LocationOfGoods) {
@@ -204,6 +212,7 @@ package object tad {
       value.Address.map(_.asString),
       value.PostcodeAddress.map(_.asString)
     ).flatten.commaSeparate
+
   }
 
   implicit class RichLocationOfGoodsAddress(value: LocationOfGoodsAddress) {
@@ -214,6 +223,7 @@ package object tad {
       Some(value.city),
       Some(value.country)
     ).flatten.commaSeparate
+
   }
 
   implicit class RichConsignmentDepartureTransportMeans(value: ConsignmentDepartureTransportMeans) {
@@ -223,6 +233,7 @@ package object tad {
       value.identificationNumber,
       value.nationality
     ).flatten.slashSeparate
+
   }
 
   implicit class RichCountryOfRoutingOfConsignment(value: CountryOfRoutingOfConsignment) {
@@ -254,6 +265,7 @@ package object tad {
       value.country,
       value.location
     ).flatten.commaSeparate
+
   }
 
   implicit class RichPlaceOfUnloading(value: PlaceOfUnloading) {
@@ -263,6 +275,7 @@ package object tad {
       value.country,
       value.location
     ).flatten.commaSeparate
+
   }
 
   implicit class RichConsignmentPreviousDocument(value: ConsignmentPreviousDocument) {
@@ -385,6 +398,7 @@ package object tad {
       Some(value.harmonizedSystemSubHeadingCode),
       value.combinedNomenclatureCode
     ).flatten.commaSeparate
+
   }
 
   implicit class RichDangerousGoods(value: DangerousGoods) {
@@ -393,6 +407,7 @@ package object tad {
       value.sequenceNumber.toString,
       value.UNNumber
     ).commaSeparate
+
   }
 
   implicit class RichGuaranteeReference(value: GuaranteeReference) {
@@ -404,6 +419,7 @@ package object tad {
 
     def asString: String =
       s"${value.sequenceNumber},[${value.identifier}]"
+
   }
 
   implicit class RichGNSS(value: GNSS) {
@@ -412,6 +428,7 @@ package object tad {
       value.latitude,
       value.longitude
     ).commaSeparate
+
   }
 
   implicit class RichHouseConsignmentConsignor(value: HouseConsignmentConsignor) {
@@ -428,6 +445,7 @@ package object tad {
       value.Address,
       value.ContactPerson
     )
+
   }
 
   implicit class RichConsignorContactPerson(value: ConsignmentConsignorContactPerson) {
@@ -436,6 +454,7 @@ package object tad {
       Some(value.name),
       Some(value.phoneNumber)
     ).flatten.slashSeparate
+
   }
 
   implicit class RichLocationOfGoodsContactPerson(value: LocationOfGoodsContactPerson) {
@@ -444,6 +463,7 @@ package object tad {
       Some(value.name),
       Some(value.phoneNumber)
     ).flatten.commaSeparate
+
   }
 
   implicit class RichHouseConsignmentPreviousDocument(value: HouseConsignmentPreviousDocument) {
@@ -465,5 +485,7 @@ package object tad {
       Some(value.postcode),
       Some(value.country)
     ).flatten.commaSeparate
+
   }
+
 }

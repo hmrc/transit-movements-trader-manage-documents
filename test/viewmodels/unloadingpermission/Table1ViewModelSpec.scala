@@ -78,8 +78,14 @@ class Table1ViewModelSpec extends SpecBase with DummyData {
     }
 
     "departureTransportMeans" in {
-      result.departureTransportMeans.head mustEqual new DepartureTransportMeans(1, Some("toi1"), Some("in1"), Some("nat1"))
-      result.departureTransportMeans(1) mustEqual new DepartureTransportMeans(2, Some("toi2"), Some("in2"), Some("nat2"))
+      result.departureTransportMeans.head mustEqual new DepartureTransportMeans(
+        1,
+        Some("toi1"),
+        Some("in1"),
+        Some("nat1")
+      )
+      result
+        .departureTransportMeans(1) mustEqual new DepartureTransportMeans(2, Some("toi2"), Some("in2"), Some("nat2"))
     }
 
     "container" in {
@@ -122,4 +128,5 @@ class Table1ViewModelSpec extends SpecBase with DummyData {
       result.countryOfDestination mustEqual "cod"
     }
   }
+
 }

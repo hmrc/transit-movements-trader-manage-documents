@@ -29,27 +29,28 @@ import scala.concurrent.{ExecutionContext, Future}
 class DepartureMessageService @Inject() (connector: DepartureMovementConnector) {
 
   def getReleaseForTransitNotification(
-    departureId: String,
-    messageId: String,
-    version: Version
+      departureId: String,
+      messageId: String,
+      version: Version
   )(implicit hc: HeaderCarrier, ec: ExecutionContext): Future[CC029CType] =
     connector
       .getMessage(departureId, messageId, version)
       .map(fromXML(_))
 
   def getDeclarationData(
-    departureId: String,
-    messageId: String,
-    version: Version
+      departureId: String,
+      messageId: String,
+      version: Version
   )(implicit hc: HeaderCarrier, ec: ExecutionContext): Future[IE015] =
     connector
       .getMessage(departureId, messageId, version)
       .map(IE015.reads)
 
   def getIE015MessageId(
-    departureId: String
+      departureId: String
   )(implicit hc: HeaderCarrier, ec: ExecutionContext): Future[Option[String]] =
     connector
       .getMessages(departureId)
       .map(_.find(DepartureNotification).map(_.id))
+
 }

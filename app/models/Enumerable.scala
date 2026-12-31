@@ -35,19 +35,14 @@ object Enumerable {
       Reads {
         case JsString(str) =>
           ev.withName(str)
-            .map {
-              s =>
-                JsSuccess(s)
-            }
+            .map(s => JsSuccess(s))
             .getOrElse(JsError("error.invalid"))
         case _ =>
           JsError("error.invalid")
       }
 
     implicit def writes[A]: Writes[A] =
-      Writes(
-        value => JsString(value.toString)
-      )
+      Writes(value => JsString(value.toString))
 
     implicit def pathBindable[A](implicit ev: Enumerable[A]): PathBindable[A] =
       new PathBindable[A] {
@@ -58,5 +53,7 @@ object Enumerable {
         override def unbind(key: String, value: A): String =
           value.toString
       }
+
   }
+
 }

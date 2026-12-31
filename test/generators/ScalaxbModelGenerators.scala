@@ -60,6 +60,7 @@ trait ScalaxbModelGenerators extends GeneratorHelpers {
     Arbitrary {
       XMLCalendar(LocalDateTime.now().toString)
     }
+
 }
 
 trait IE029ScalaxbModelGenerators extends ScalaxbModelGenerators {
@@ -273,6 +274,7 @@ trait IE029ScalaxbModelGenerators extends ScalaxbModelGenerators {
         referenceNumber = referenceNumber
       )
     }
+
 }
 
 trait IE043ScalaxbModelGenerators extends ScalaxbModelGenerators {
@@ -376,6 +378,7 @@ trait IE043ScalaxbModelGenerators extends ScalaxbModelGenerators {
         reducedDatasetIndicator = reducedDatasetIndicator
       )
     }
+
 }
 
 trait IE015ScalaxbModelGenerators extends ScalaxbModelGenerators {
@@ -450,4 +453,5 @@ trait IE015ScalaxbModelGenerators extends ScalaxbModelGenerators {
       )
     }
   }
+
 }

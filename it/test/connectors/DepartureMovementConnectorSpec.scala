@@ -35,7 +35,7 @@ class DepartureMovementConnectorSpec extends ItSpecBase with WireMockHelper {
   implicit lazy val arbitraryHC: Arbitrary[HeaderCarrier] =
     Arbitrary(Gen.const(HeaderCarrier()))
 
-  implicit override lazy val app: Application =
+  override implicit lazy val app: Application =
     new GuiceApplicationBuilder()
       .configure(
         "microservice.services.common-transit-convention-traders.port" -> server.port
@@ -44,7 +44,7 @@ class DepartureMovementConnectorSpec extends ItSpecBase with WireMockHelper {
 
   private lazy val service: DepartureMovementConnector = app.injector.instanceOf[DepartureMovementConnector]
 
-  implicit private val hc: HeaderCarrier = HeaderCarrier()
+  private implicit val hc: HeaderCarrier = HeaderCarrier()
 
   private val version = Version("3.0")
 
@@ -54,7 +54,8 @@ class DepartureMovementConnectorSpec extends ItSpecBase with WireMockHelper {
 
     "must return messages for a given departure ID" in {
 
-      val json = Json.parse("""
+      val json = Json.parse(
+        """
           |{
           |  "_links": {
           |    "self": {
@@ -83,7 +84,8 @@ class DepartureMovementConnectorSpec extends ItSpecBase with WireMockHelper {
           |    }
           |  ]
           |}
-          |""".stripMargin)
+          |""".stripMargin
+      )
 
       server.stubFor(
         get(urlEqualTo(url))
@@ -128,4 +130,5 @@ class DepartureMovementConnectorSpec extends ItSpecBase with WireMockHelper {
       result mustEqual xml
     }
   }
+
 }

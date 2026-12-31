@@ -61,4 +61,5 @@ class Table4ViewModelSpec extends SpecBase with DummyData {
       result.bindingItinerary mustEqual "X"
     }
   }
+
 }

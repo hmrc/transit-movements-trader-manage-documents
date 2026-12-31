@@ -20,41 +20,41 @@ import generated.*
 
 package object unloadingpermission {
 
-  type TransitOperation                   = TransitOperationType10 // TransitOperationType14
+  type TransitOperation                   = TransitOperationType10    // TransitOperationType14
   type CustomsOfficeOfDestinationActual   = CustomsOfficeOfDestinationActualType03
   type HolderOfTheTransitProcedure        = HolderOfTheTransitProcedureType06
   type HolderOfTheTransitProcedureAddress = AddressType15
   type TraderAtDestination                = TraderAtDestinationType02 // TraderAtDestinationType03
   type CTLControl                         = CTLControlType
-  type Consignment                        = ConsignmentType05 // CUSTOM_ConsignmentType05
+  type Consignment                        = ConsignmentType05         // CUSTOM_ConsignmentType05
 
-  type ConsignmentConsignor        = ConsignorType04 // ConsignorType05
-  type ConsignmentConsignorAddress = AddressType14 // ConsignorType05
-  type Consignee                   = ConsigneeType05 // ConsigneeType04
-  type ConsigneeAddress            = AddressType14 // ConsigneeType04
-  type TransportEquipment          = TransportEquipmentType03 // TransportEquipmentType05
+  type ConsignmentConsignor        = ConsignorType04                      // ConsignorType05
+  type ConsignmentConsignorAddress = AddressType14                        // ConsignorType05
+  type Consignee                   = ConsigneeType05                      // ConsigneeType04
+  type ConsigneeAddress            = AddressType14                        // ConsigneeType04
+  type TransportEquipment          = TransportEquipmentType03             // TransportEquipmentType05
   type Seal                        = SealType01
-  type GoodsReference              = GoodsReferenceType01 // GoodsReferenceType02
+  type GoodsReference              = GoodsReferenceType01                 // GoodsReferenceType02
   type DepartureTransportMeans     = CUSTOM_DepartureTransportMeansType01 // CUSTOM_DepartureTransportMeansType02
-  type ConsignmentPreviousDocument = PreviousDocumentType05 // PreviousDocumentType06
+  type ConsignmentPreviousDocument = PreviousDocumentType05               // PreviousDocumentType06
   type SupportingDocument          = SupportingDocumentType02
-  type TransportDocument           = TransportDocumentType01 // TransportDocumentType02
-  type AdditionalReference         = AdditionalReferenceType02 // AdditionalReferenceType03
+  type TransportDocument           = TransportDocumentType01              // TransportDocumentType02
+  type AdditionalReference         = AdditionalReferenceType02            // AdditionalReferenceType03
   type AdditionalInformation       = AdditionalInformationType02
-  type Incident                    = IncidentType03 // IncidentType04
-  type HouseConsignment            = HouseConsignmentType04 // CUSTOM_HouseConsignmentType04
+  type Incident                    = IncidentType03                       // IncidentType04
+  type HouseConsignment            = HouseConsignmentType04               // CUSTOM_HouseConsignmentType04
 
-  type Consignor                               = ConsignorType05 // ConsignorType06
-  type ConsignorAddress                        = AddressType14 // AddressType07
+  type Consignor                               = ConsignorType05               // ConsignorType06
+  type ConsignorAddress                        = AddressType14                 // AddressType07
   type HouseConsignmentDepartureTransportMeans = DepartureTransportMeansType01 // DepartureTransportMeansType02
-  type HouseConsignmentPreviousDocument        = PreviousDocumentType06 // PreviousDocumentType07
-  type ConsignmentItem                         = ConsignmentItemType04 // CUSTOM_ConsignmentItemType04
+  type HouseConsignmentPreviousDocument        = PreviousDocumentType06        // PreviousDocumentType07
+  type ConsignmentItem                         = ConsignmentItemType04         // CUSTOM_ConsignmentItemType04
 
-  type ConsignmentItemConsignee           = ConsigneeType01 // ConsigneeType03
-  type ConsignmentItemConsigneeAddress    = AddressType01 // AddressType09
-  type Commodity                          = CommodityType09 // CUSTOM_CommodityType08
-  type Packaging                          = PackagingType01 // PackagingType02
-  type ConsignmentItemPreviousDocument    = PreviousDocumentType03 // PreviousDocumentType04
+  type ConsignmentItemConsignee           = ConsigneeType01           // ConsigneeType03
+  type ConsignmentItemConsigneeAddress    = AddressType01             // AddressType09
+  type Commodity                          = CommodityType09           // CUSTOM_CommodityType08
+  type Packaging                          = PackagingType01           // PackagingType02
+  type ConsignmentItemPreviousDocument    = PreviousDocumentType03    // PreviousDocumentType04
   type ConsignmentItemAdditionalReference = AdditionalReferenceType01 // AdditionalReferenceType02
 
   type CommodityCode  = CommodityCodeType05
@@ -144,12 +144,14 @@ package object unloadingpermission {
       Some(value.numberOfSeals.toString),
       Some(value.GoodsReference.map(_.asString).firstAndLast())
     ).flatten.commaSeparate
+
   }
 
   implicit class RichGoodsReference(value: GoodsReference) {
 
     def asString: String =
       s"${value.sequenceNumber}:${value.declarationGoodsItemNumber.toString()}"
+
   }
 
   implicit class RichConsignor(value: Consignor) {
@@ -158,6 +160,7 @@ package object unloadingpermission {
       value.name,
       value.Address.map(_.asString)
     ).flatten.commaSeparate
+
   }
 
   implicit class RichConsignorAddress(value: ConsignorAddress) {
@@ -168,6 +171,7 @@ package object unloadingpermission {
       Some(value.city),
       Some(value.country)
     ).flatten.commaSeparate
+
   }
 
   implicit class RichConsignmentItemPreviousDocument(value: ConsignmentItemPreviousDocument) {
@@ -179,6 +183,7 @@ package object unloadingpermission {
       value.goodsItemNumber.map(_.toString),
       value.complementOfInformation
     ).flatten.commaSeparate
+
   }
 
   implicit class RichHouseConsignmentPreviousDocument(value: HouseConsignmentPreviousDocument) {
@@ -201,6 +206,7 @@ package object unloadingpermission {
       Some(value.referenceNumber),
       value.complementOfInformation
     ).flatten.commaSeparate
+
   }
 
   implicit class RichHolderOfTheTransitProcedure(value: HolderOfTheTransitProcedure) {
@@ -209,6 +215,7 @@ package object unloadingpermission {
       Some(value.name),
       Some(value.Address.asString)
     ).flatten.commaSeparate
+
   }
 
   implicit class RichConsignmentItemConsignee(value: ConsignmentItemConsignee) {
@@ -217,6 +224,7 @@ package object unloadingpermission {
       value.name,
       value.Address.map(_.asString)
     ).flatten.commaSeparate
+
   }
 
   implicit class RichConsignmentItemConsigneeAddress(value: ConsignmentItemConsigneeAddress) {
@@ -227,6 +235,7 @@ package object unloadingpermission {
       Some(value.city),
       Some(value.country)
     ).flatten.commaSeparate
+
   }
 
   implicit class RichDangerousGoods(value: DangerousGoods) {
@@ -235,6 +244,7 @@ package object unloadingpermission {
       value.sequenceNumber.toString,
       value.UNNumber
     ).commaSeparate
+
   }
 
   implicit class RichCommodityCode(value: CommodityCode) {
@@ -243,6 +253,7 @@ package object unloadingpermission {
       Some(value.harmonizedSystemSubHeadingCode),
       value.combinedNomenclatureCode
     ).flatten.commaSeparate
+
   }
 
   implicit class RichConsignmentConsignor(value: ConsignmentConsignor) {
@@ -251,12 +262,14 @@ package object unloadingpermission {
       value.name,
       value.Address.map(_.asString)
     ).flatten.commaSeparate
+
   }
 
   implicit class RichSeal(value: Seal) {
 
     def asString: String =
       s"${value.sequenceNumber},[${value.identifier}]"
+
   }
 
   implicit class RichConsignmentPreviousDocument(value: ConsignmentPreviousDocument) {
@@ -279,5 +292,7 @@ package object unloadingpermission {
       Some(value.city),
       Some(value.country)
     ).flatten.commaSeparate
+
   }
+
 }

@@ -21,12 +21,12 @@ import models.IE015
 import viewmodels.*
 
 case class TadPdfViewModel(
-  mrn: String,
-  consignmentItemViewModels: Seq[ConsignmentItemViewModel],
-  table1ViewModel: Table1ViewModel,
-  table2ViewModel: Table2ViewModel,
-  table3ViewModel: Table3ViewModel,
-  table4ViewModel: Table4ViewModel
+    mrn: String,
+    consignmentItemViewModels: Seq[ConsignmentItemViewModel],
+    table1ViewModel: Table1ViewModel,
+    table2ViewModel: Table2ViewModel,
+    table3ViewModel: Table3ViewModel,
+    table4ViewModel: Table4ViewModel
 ) {
 
   val title: String = s"Transit accompanying document for MRN $mrn"
@@ -44,12 +44,13 @@ object TadPdfViewModel {
   def apply(ie015: IE015, ie029: CC029CType): TadPdfViewModel =
     new TadPdfViewModel(
       mrn = ie029.TransitOperation.MRN,
-      consignmentItemViewModels = ie029.Consignment.HouseConsignment.flatMap {
-        houseConsignment => houseConsignment.ConsignmentItem.map(ConsignmentItemViewModel(ie015, houseConsignment, _))
+      consignmentItemViewModels = ie029.Consignment.HouseConsignment.flatMap { houseConsignment =>
+        houseConsignment.ConsignmentItem.map(ConsignmentItemViewModel(ie015, houseConsignment, _))
       },
       table1ViewModel = Table1ViewModel(ie029),
       table2ViewModel = Table2ViewModel(ie029),
       table3ViewModel = Table3ViewModel(ie029),
       table4ViewModel = Table4ViewModel(ie015, ie029)
     )
+
 }

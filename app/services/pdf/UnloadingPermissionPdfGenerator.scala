@@ -23,10 +23,11 @@ import views.xml.unloadingpermission.UnloadingPermissionDocument
 import javax.inject.Inject
 
 class UnloadingPermissionPdfGenerator @Inject() (
-  fopService: FopService,
-  document: UnloadingPermissionDocument
+    fopService: FopService,
+    document: UnloadingPermissionDocument
 ) {
 
   def generate(ie043: CC043CType): Array[Byte] =
     fopService.processTwirlXml(document.render(UnloadingPermissionPdfViewModel(ie043)))
+
 }

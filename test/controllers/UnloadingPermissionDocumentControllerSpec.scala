@@ -37,7 +37,11 @@ import services.pdf.UnloadingPermissionPdfGenerator
 
 import scala.concurrent.Future
 
-class UnloadingPermissionDocumentControllerSpec extends SpecBase with IE043ScalaxbModelGenerators with ScalaCheckPropertyChecks with BeforeAndAfterEach {
+class UnloadingPermissionDocumentControllerSpec
+    extends SpecBase
+    with IE043ScalaxbModelGenerators
+    with ScalaCheckPropertyChecks
+    with BeforeAndAfterEach {
 
   def onwardRoute: Call = Call("GET", "/foo")
 
@@ -69,31 +73,35 @@ class UnloadingPermissionDocumentControllerSpec extends SpecBase with IE043Scala
     "must return OK and PDF" in {
       val application = applicationBuilder().build()
       running(application) {
-        forAll(arbitrary[CC043CType], arbitrary[Array[Byte]]) {
-          (ie043, byteArray) =>
-            beforeEach()
+        forAll(arbitrary[CC043CType], arbitrary[Array[Byte]]) { (ie043, byteArray) =>
+          beforeEach()
 
-            when(mockMessageService.getUnloadingPermissionNotification(any(), any(), any())(any(), any()))
-              .thenReturn(Future.successful(ie043))
+          when(mockMessageService.getUnloadingPermissionNotification(any(), any(), any())(any(), any()))
+            .thenReturn(Future.successful(ie043))
 
-            when(mockPdfGenerator.generate(any()))
-              .thenReturn(byteArray)
+          when(mockPdfGenerator.generate(any()))
+            .thenReturn(byteArray)
 
-            val request = FakeRequest(GET, controllerRoute)
-              .withHeaders("API-Version" -> "2.1")
+          val request = FakeRequest(GET, controllerRoute)
+            .withHeaders("API-Version" -> "2.1")
 
-            val result = route(application, request).value
+          val result = route(application, request).value
 
-            status(result) mustEqual OK
-            contentAsBytes(result) mustEqual ByteString(byteArray)
-            contentType(result).value mustEqual "application/octet-stream"
-            val mrn = ie043.TransitOperation.MRN
-            headers(result).get(CONTENT_DISPOSITION).value mustEqual s"""attachment; filename="UPD_$mrn.pdf""""
+          status(result) mustEqual OK
+          contentAsBytes(result) mustEqual ByteString(byteArray)
+          contentType(result).value mustEqual "application/octet-stream"
+          val mrn = ie043.TransitOperation.MRN
+          headers(result).get(CONTENT_DISPOSITION).value mustEqual s"""attachment; filename="UPD_$mrn.pdf""""
 
-            verify(mockMessageService).getUnloadingPermissionNotification(eqTo(arrivalId), eqTo(messageId), eqTo(version))(any(), any())
-            verify(mockPdfGenerator).generate(eqTo(ie043))
+          verify(mockMessageService).getUnloadingPermissionNotification(
+            eqTo(arrivalId),
+            eqTo(messageId),
+            eqTo(version)
+          )(any(), any())
+          verify(mockPdfGenerator).generate(eqTo(ie043))
         }
       }
     }
   }
+
 }

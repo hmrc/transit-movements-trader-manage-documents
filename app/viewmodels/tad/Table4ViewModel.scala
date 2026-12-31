@@ -21,15 +21,15 @@ import models.IE015
 import viewmodels.*
 
 case class Table4ViewModel(
-  countryOfRoutingOfConsignment: String,
-  customsOfficeOfTransitDeclared: String,
-  customsOfficeOfExitForTransitDeclared: String,
-  customsOfficeOfDeparture: String,
-  customsOfficeOfDestinationDeclared: String,
-  countryOfDispatch: String,
-  countryOfDestination: String,
-  limitDate: String,
-  bindingItinerary: String
+    countryOfRoutingOfConsignment: String,
+    customsOfficeOfTransitDeclared: String,
+    customsOfficeOfExitForTransitDeclared: String,
+    customsOfficeOfDeparture: String,
+    customsOfficeOfDestinationDeclared: String,
+    countryOfDispatch: String,
+    countryOfDestination: String,
+    limitDate: String,
+    bindingItinerary: String
 )
 
 object Table4ViewModel {
@@ -38,15 +38,11 @@ object Table4ViewModel {
     new Table4ViewModel(
       countryOfRoutingOfConsignment = ie029.Consignment.CountryOfRoutingOfConsignment.map(_.asString).takeSample,
       customsOfficeOfTransitDeclared = ie029.CustomsOfficeOfTransitDeclared
-        .map(
-          x => s"${x.sequenceNumber}/${x.referenceNumber}"
-        )
+        .map(x => s"${x.sequenceNumber}/${x.referenceNumber}")
         .semiColonSeparate
         .appendPeriod,
       customsOfficeOfExitForTransitDeclared = ie029.CustomsOfficeOfExitForTransitDeclared
-        .map(
-          x => s"${x.sequenceNumber}/${x.referenceNumber}"
-        )
+        .map(x => s"${x.sequenceNumber}/${x.referenceNumber}")
         .semiColonSeparate
         .appendPeriod,
       customsOfficeOfDeparture = ie029.CustomsOfficeOfDeparture.asString.appendPeriod.take10,
@@ -56,4 +52,5 @@ object Table4ViewModel {
       limitDate = ie015.TransitOperation.limitDate.map(_.limitDateString).orElseBlank,
       bindingItinerary = ie029.TransitOperation.bindingItinerary.asString
     )
+
 }

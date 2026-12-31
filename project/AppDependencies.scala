@@ -36,4 +36,5 @@ object AppDependencies {
     ExclusionRule("xerces", "xerces"),
     ExclusionRule("xml-apis", "xml-apis")
   )
+
 }

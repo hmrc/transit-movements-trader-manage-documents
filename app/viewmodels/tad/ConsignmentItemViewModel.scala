@@ -21,38 +21,42 @@ import models.IE015
 import viewmodels.*
 
 case class ConsignmentItemViewModel(
-  declarationGoodsItemNumber: String,
-  goodsItemNumber: String,
-  packagesType: String,
-  descriptionOfGoods: String,
-  previousDocuments: String,
-  supportingDocuments: String,
-  consignee: String,
-  consigneeId: String,
-  consignor: String,
-  consignorId: String,
-  additionalReferences: String,
-  additionalInformation: String,
-  additionalSupplyChainActors: String,
-  supplyChainActorId: String,
-  transportDocuments: String,
-  referenceNumberUCR: String,
-  grossMass: String,
-  departureTransportMeans: String,
-  commodityCode: String,
-  netMass: String,
-  dangerousGoods: String,
-  cusCode: String,
-  transportCharges: String,
-  declarationType: String,
-  countryOfDispatch: String,
-  countryOfDestination: String,
-  supplementaryUnits: String
+    declarationGoodsItemNumber: String,
+    goodsItemNumber: String,
+    packagesType: String,
+    descriptionOfGoods: String,
+    previousDocuments: String,
+    supportingDocuments: String,
+    consignee: String,
+    consigneeId: String,
+    consignor: String,
+    consignorId: String,
+    additionalReferences: String,
+    additionalInformation: String,
+    additionalSupplyChainActors: String,
+    supplyChainActorId: String,
+    transportDocuments: String,
+    referenceNumberUCR: String,
+    grossMass: String,
+    departureTransportMeans: String,
+    commodityCode: String,
+    netMass: String,
+    dangerousGoods: String,
+    cusCode: String,
+    transportCharges: String,
+    declarationType: String,
+    countryOfDispatch: String,
+    countryOfDestination: String,
+    supplementaryUnits: String
 )
 
 object ConsignmentItemViewModel {
 
-  def apply(ie015: IE015, houseConsignment: HouseConsignment, consignmentItem: ConsignmentItem): ConsignmentItemViewModel =
+  def apply(
+      ie015: IE015,
+      houseConsignment: HouseConsignment,
+      consignmentItem: ConsignmentItem
+  ): ConsignmentItemViewModel =
     new ConsignmentItemViewModel(
       declarationGoodsItemNumber = consignmentItem.declarationGoodsItemNumber.toString(),
       goodsItemNumber = consignmentItem.goodsItemNumber.toString(),
@@ -70,8 +74,10 @@ object ConsignmentItemViewModel {
       consignorId = houseConsignment.Consignor.flatMap(_.identificationNumber).orElseBlank.appendPeriod,
       additionalReferences = consignmentItem.AdditionalReference.map(_.asString).semiColonSeparate.appendPeriod,
       additionalInformation = consignmentItem.AdditionalInformation.map(_.asString).semiColonSeparate.appendPeriod,
-      additionalSupplyChainActors = consignmentItem.AdditionalSupplyChainActor.map(_.asString).semiColonSeparate.appendPeriod,
-      supplyChainActorId = consignmentItem.AdditionalSupplyChainActor.map(_.identificationNumber).semiColonSeparate.appendPeriod,
+      additionalSupplyChainActors =
+        consignmentItem.AdditionalSupplyChainActor.map(_.asString).semiColonSeparate.appendPeriod,
+      supplyChainActorId =
+        consignmentItem.AdditionalSupplyChainActor.map(_.identificationNumber).semiColonSeparate.appendPeriod,
       transportDocuments = "",
       referenceNumberUCR = consignmentItem.referenceNumberUCR.orElseBlank,
       grossMass = consignmentItem.Commodity.GoodsMeasure.flatMap(_.grossMass.map(_.asString)).orElseBlank,
@@ -90,4 +96,5 @@ object ConsignmentItemViewModel {
         .flatMap(_.Commodity.GoodsMeasure.flatMap(_.supplementaryUnits.map(_.asString)))
         .getOrElse("")
     )
+
 }

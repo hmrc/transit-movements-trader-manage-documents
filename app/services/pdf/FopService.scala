@@ -30,7 +30,7 @@ import javax.xml.transform.stream.StreamSource
 
 @Singleton
 class FopService @Inject() (
-  fopFactory: FopFactory
+    fopFactory: FopFactory
 ) {
 
   def processTwirlXml(document: XmlFormat.Appendable): Array[Byte] = {
@@ -48,4 +48,5 @@ class FopService @Inject() (
     transformer.transform(source, result)
     out.toByteArray
   }
+
 }

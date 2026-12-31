@@ -28,25 +28,24 @@ import javax.inject.Inject
 import scala.concurrent.ExecutionContext
 
 class UnloadingPermissionDocumentController @Inject() (
-  pdf: UnloadingPermissionPdfGenerator,
-  service: UnloadingMessageService,
-  actions: Actions,
-  cc: ControllerComponents
+    pdf: UnloadingPermissionPdfGenerator,
+    service: UnloadingMessageService,
+    actions: Actions,
+    cc: ControllerComponents
 )(implicit ec: ExecutionContext)
     extends BackendController(cc)
     with Logging {
 
   def get(arrivalId: String, messageId: String): Action[AnyContent] =
-    actions.authenticateAndGetVersion() async {
-      implicit request =>
-        service.getUnloadingPermissionNotification(arrivalId, messageId, request.versionValue).map {
-          ie043 =>
-            val bytes    = pdf.generate(ie043)
-            val fileName = s"UPD_${FileNameSanitizer(ie043.TransitOperation.MRN)}.pdf"
-            Ok(bytes)
-              .withHeaders(
-                CONTENT_DISPOSITION -> s"""attachment; filename="$fileName""""
-              )
-        }
+    actions.authenticateAndGetVersion().async { implicit request =>
+      service.getUnloadingPermissionNotification(arrivalId, messageId, request.versionValue).map { ie043 =>
+        val bytes    = pdf.generate(ie043)
+        val fileName = s"UPD_${FileNameSanitizer(ie043.TransitOperation.MRN)}.pdf"
+        Ok(bytes)
+          .withHeaders(
+            CONTENT_DISPOSITION -> s"""attachment; filename="$fileName""""
+          )
+      }
     }
+
 }
