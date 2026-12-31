@@ -45,7 +45,7 @@ class DepartureMessageServiceSpec extends SpecBase with ScalaFutures with ScalaC
   private val messageId   = "messageId"
   private val version     = Version("2.1")
 
-  implicit private val hc: HeaderCarrier = new HeaderCarrier()
+  private implicit val hc: HeaderCarrier = new HeaderCarrier()
 
   "getIE015MessageId" - {
     "must return None" - {
@@ -194,4 +194,5 @@ class DepartureMessageServiceSpec extends SpecBase with ScalaFutures with ScalaC
       )
     }
   }
+
 }

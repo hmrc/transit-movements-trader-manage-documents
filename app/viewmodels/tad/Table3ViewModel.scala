@@ -20,13 +20,15 @@ import generated.*
 import viewmodels.*
 
 case class Table3ViewModel(
-  containerIdentification: String
+    containerIdentification: String
 )
 
 object Table3ViewModel {
 
   def apply(ie029: CC029CType): Table3ViewModel =
     new Table3ViewModel(
-      containerIdentification = ie029.Consignment.TransportEquipment.flatMap(_.containerIdentificationNumber).take3(_.semiColonSeparate)
+      containerIdentification =
+        ie029.Consignment.TransportEquipment.flatMap(_.containerIdentificationNumber).take3(_.semiColonSeparate)
     )
+
 }

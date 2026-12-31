@@ -33,6 +33,7 @@ class VersionedActionSpec extends SpecBase with ScalaFutures with EitherValues {
 
     def callRefine[A](request: AuthenticatedRequest[A]): Future[Either[Result, VersionedRequest[A]]] =
       refine(request)
+
   }
 
   "VersionedAction" - {
@@ -63,4 +64,5 @@ class VersionedActionSpec extends SpecBase with ScalaFutures with EitherValues {
       }
     }
   }
+
 }

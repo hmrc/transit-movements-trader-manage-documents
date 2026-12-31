@@ -29,10 +29,10 @@ import scala.concurrent.{ExecutionContext, Future}
 import scala.xml.Node
 
 class DepartureMovementConnector @Inject() (
-  override val config: AppConfig,
-  override val http: HttpClientV2,
-  implicit override val mat: Materializer,
-  implicit override val ec: ExecutionContext
+    override val config: AppConfig,
+    override val http: HttpClientV2,
+    override implicit val mat: Materializer,
+    override implicit val ec: ExecutionContext
 ) extends MovementConnector {
 
   def getMessages(departureId: String)(implicit ec: ExecutionContext, hc: HeaderCarrier): Future[DepartureMessages] = {
@@ -44,9 +44,9 @@ class DepartureMovementConnector @Inject() (
   }
 
   def getMessage(
-    departureId: String,
-    messageId: String,
-    version: Version
+      departureId: String,
+      messageId: String,
+      version: Version
   )(implicit ec: ExecutionContext, hc: HeaderCarrier): Future[Node] =
     getMessage("departures", departureId, messageId, version)
 

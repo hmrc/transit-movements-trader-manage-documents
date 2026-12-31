@@ -51,4 +51,5 @@ class FileNameSanitizerSpec extends SpecBase {
 
     }
   }
+
 }

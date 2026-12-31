@@ -32,7 +32,7 @@ class UnloadingPermissionConnectorSpec extends ItSpecBase with WireMockHelper {
   implicit lazy val arbitraryHC: Arbitrary[HeaderCarrier] =
     Arbitrary(Gen.const(HeaderCarrier()))
 
-  implicit override lazy val app: Application =
+  override implicit lazy val app: Application =
     new GuiceApplicationBuilder()
       .configure(
         "microservice.services.common-transit-convention-traders.port" -> server.port
@@ -41,7 +41,7 @@ class UnloadingPermissionConnectorSpec extends ItSpecBase with WireMockHelper {
 
   private lazy val service: UnloadingPermissionConnector = app.injector.instanceOf[UnloadingPermissionConnector]
 
-  implicit private val hc: HeaderCarrier = HeaderCarrier()
+  private implicit val hc: HeaderCarrier = HeaderCarrier()
 
   private val version = Version("3.0")
 
@@ -67,4 +67,5 @@ class UnloadingPermissionConnectorSpec extends ItSpecBase with WireMockHelper {
       result mustEqual xml
     }
   }
+
 }

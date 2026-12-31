@@ -36,10 +36,7 @@ class AuthenticateActionProviderSpec extends SpecBase {
 
   class Harness(authenticate: AuthenticateActionProvider) {
 
-    def action(): Action[AnyContent] = authenticate() {
-      result =>
-        Results.Ok(result.eoriNumber)
-    }
+    def action(): Action[AnyContent] = authenticate()(result => Results.Ok(result.eoriNumber))
   }
 
   private val enrolmentKey           = "HMRC-CTC-ORG"
@@ -135,4 +132,5 @@ class AuthenticateActionProviderSpec extends SpecBase {
       }
     }
   }
+
 }

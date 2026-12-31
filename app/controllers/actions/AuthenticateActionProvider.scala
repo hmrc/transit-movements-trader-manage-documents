@@ -30,11 +30,13 @@ trait AuthenticateActionProvider {
 object AuthenticateActionProvider {
 
   class AuthenticateActionProviderImpl @Inject() (
-    authenticate: AuthenticateAction,
-    buildDefault: DefaultActionBuilder
+      authenticate: AuthenticateAction,
+      buildDefault: DefaultActionBuilder
   ) extends AuthenticateActionProvider {
 
     override def apply(): ActionBuilder[AuthenticatedRequest, AnyContent] =
-      buildDefault andThen authenticate
+      buildDefault.andThen(authenticate)
+
   }
+
 }

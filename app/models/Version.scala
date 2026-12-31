@@ -30,4 +30,5 @@ object Version {
       case Some(value) => Success(Version(value))
       case None        => Failure(new Exception("Version is undefined"))
     }
+
 }

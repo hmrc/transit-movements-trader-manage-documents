@@ -46,7 +46,11 @@ class ConsignmentItemViewModelSpec extends SpecBase with DummyData {
       }
 
       "must be description of goods for the rest of the other consignment items in HC" in {
-        ConsignmentItemViewModel(cc015c, ie029HouseConsignment, ie029ConsignmentItem.copy(goodsItemNumber = 2)).descriptionOfGoods mustEqual "dog"
+        ConsignmentItemViewModel(
+          cc015c,
+          ie029HouseConsignment,
+          ie029ConsignmentItem.copy(goodsItemNumber = 2)
+        ).descriptionOfGoods mustEqual "dog"
       }
     }
 
@@ -213,4 +217,5 @@ class ConsignmentItemViewModelSpec extends SpecBase with DummyData {
       }
     }
   }
+
 }

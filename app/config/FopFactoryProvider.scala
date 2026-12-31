@@ -23,7 +23,7 @@ import javax.inject.{Inject, Provider, Singleton}
 
 @Singleton
 class FopFactoryProvider @Inject() (
-  environment: Environment
+    environment: Environment
 ) extends Provider[FopFactory] {
 
   override def get(): FopFactory = {
@@ -32,4 +32,5 @@ class FopFactoryProvider @Inject() (
     val builder = parser.getFopFactoryBuilder
     builder.build()
   }
+
 }

@@ -28,11 +28,12 @@ import scala.concurrent.{ExecutionContext, Future}
 class UnloadingMessageService @Inject() (connector: UnloadingPermissionConnector) {
 
   def getUnloadingPermissionNotification(
-    arrivalId: String,
-    messageId: String,
-    version: Version
+      arrivalId: String,
+      messageId: String,
+      version: Version
   )(implicit hc: HeaderCarrier, ec: ExecutionContext): Future[CC043CType] =
     connector
       .getMessage(arrivalId, messageId, version)
       .map(fromXML(_))
+
 }

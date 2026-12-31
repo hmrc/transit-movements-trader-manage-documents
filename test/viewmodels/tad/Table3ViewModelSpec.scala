@@ -144,4 +144,5 @@ class Table3ViewModelSpec extends SpecBase with DummyData {
       result.containerIdentification mustEqual "cin1; cin2; cin3..."
     }
   }
+
 }

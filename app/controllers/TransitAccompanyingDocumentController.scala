@@ -28,33 +28,33 @@ import javax.inject.Inject
 import scala.concurrent.{ExecutionContext, Future}
 
 class TransitAccompanyingDocumentController @Inject() (
-  pdf: TADPdfGenerator,
-  service: DepartureMessageService,
-  actions: Actions,
-  cc: ControllerComponents
+    pdf: TADPdfGenerator,
+    service: DepartureMessageService,
+    actions: Actions,
+    cc: ControllerComponents
 )(implicit ec: ExecutionContext)
     extends BackendController(cc)
     with Logging {
 
   def get(departureId: String, messageId: String): Action[AnyContent] =
-    actions.authenticateAndGetVersion() async {
-      implicit request =>
-        service.getIE015MessageId(departureId).flatMap {
-          case Some(ie015MessageId) =>
-            for {
-              ie015 <- service.getDeclarationData(departureId, ie015MessageId, request.versionValue)
-              ie029 <- service.getReleaseForTransitNotification(departureId, messageId, request.versionValue)
-            } yield {
-              val bytes    = pdf.generate(ie015, ie029)
-              val fileName = s"TAD_${FileNameSanitizer(ie029.TransitOperation.MRN)}.pdf"
-              Ok(bytes)
-                .withHeaders(
-                  CONTENT_DISPOSITION -> s"""attachment; filename="$fileName""""
-                )
-            }
-          case None =>
-            logger.error(s"Failed to find IE015 message for departure $departureId")
-            Future.successful(InternalServerError)
-        }
+    actions.authenticateAndGetVersion().async { implicit request =>
+      service.getIE015MessageId(departureId).flatMap {
+        case Some(ie015MessageId) =>
+          for {
+            ie015 <- service.getDeclarationData(departureId, ie015MessageId, request.versionValue)
+            ie029 <- service.getReleaseForTransitNotification(departureId, messageId, request.versionValue)
+          } yield {
+            val bytes    = pdf.generate(ie015, ie029)
+            val fileName = s"TAD_${FileNameSanitizer(ie029.TransitOperation.MRN)}.pdf"
+            Ok(bytes)
+              .withHeaders(
+                CONTENT_DISPOSITION -> s"""attachment; filename="$fileName""""
+              )
+          }
+        case None =>
+          logger.error(s"Failed to find IE015 message for departure $departureId")
+          Future.successful(InternalServerError)
+      }
     }
+
 }

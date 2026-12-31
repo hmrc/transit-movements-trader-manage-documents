@@ -28,6 +28,7 @@ class FakeAuthenticateActionProvider extends AuthenticateActionProvider {
     val defaultActionBuilder = DefaultActionBuilder(Helpers.stubBodyParser())
     val authenticate         = new FakeAuthenticateAction("eori")
 
-    defaultActionBuilder andThen authenticate
+    defaultActionBuilder.andThen(authenticate)
   }
+
 }

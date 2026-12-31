@@ -27,16 +27,16 @@ import scala.concurrent.{ExecutionContext, Future}
 import scala.xml.Node
 
 class UnloadingPermissionConnector @Inject() (
-  override val config: AppConfig,
-  override val http: HttpClientV2,
-  implicit override val mat: Materializer,
-  implicit override val ec: ExecutionContext
+    override val config: AppConfig,
+    override val http: HttpClientV2,
+    override implicit val mat: Materializer,
+    override implicit val ec: ExecutionContext
 ) extends MovementConnector {
 
   def getMessage(
-    arrivalId: String,
-    messageId: String,
-    version: Version
+      arrivalId: String,
+      messageId: String,
+      version: Version
   )(implicit ec: ExecutionContext, hc: HeaderCarrier): Future[Node] =
     getMessage("arrivals", arrivalId, messageId, version)
 
